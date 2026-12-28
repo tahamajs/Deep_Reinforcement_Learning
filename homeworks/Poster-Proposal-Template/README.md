@@ -7,8 +7,6 @@ LaTeX template for the **Deep Reinforcement Learning (Sp25)** poster session res
 | File | Description |
 |---|---|
 | [`main.tex`](main.tex) | Main LaTeX source (`article`, 11pt, A4) with custom course header/footer, color palette, `tcolorbox` environments (`questionbox`, `answerbox`), and placeholder sections for **Topic**, **Abstract (~300 words)**, **Relevant Papers (MLA citation format)**, and **Student(s) Information**. |
-| [`figs/riml-logo.png`](figs/riml-logo.png) | RIML Lab logo displayed in the header. |
-| [`figs/dlr-logo.png`](figs/dlr-logo.png) | Deep RL course logo displayed in the header. |
 
 ## How to Compile
 
