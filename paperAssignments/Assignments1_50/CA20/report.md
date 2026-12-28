@@ -2,7 +2,7 @@ CA20 — Comprehensive Reproducible Report
 
 Title: Lagrangian-Constrained Policy Optimization: A Study in Safe Reinforcement Learning
 
-Authors: [Student Name], Department of Computer Science, Sharif University of Technology
+Authors: [Student Name], Department of Computer Science
 
 Date: December 19, 2025
 

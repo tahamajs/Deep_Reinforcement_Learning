@@ -1,6 +1,6 @@
-# Deep Reinforcement Learning (DRL) – Sharif University of Technology
+# Deep Reinforcement Learning (DRL) Repository
 
-This repository is the unified course hub for **Deep Reinforcement Learning** at Sharif University of Technology: lecture slides, notes, summaries, quizzes, core homeworks, computer assignments (CAs), paper replications, workshops, and standalone research projects. It is organized so you can **(1) study theory**, **(2) run reference implementations**, and **(3) extend codebases for research projects**.
+This repository is the unified course hub for **Deep Reinforcement Learning**: lecture slides, notes, summaries, quizzes, core homeworks, computer assignments (CAs), paper replications, workshops, and standalone research projects. It is organized so you can **(1) study theory**, **(2) run reference implementations**, and **(3) extend codebases for research projects**.
 
 For repository layout rules, naming standards, path portability rules, and the mandatory pre-commit verification checklist, see [`AGENTS.md`](AGENTS.md).
 

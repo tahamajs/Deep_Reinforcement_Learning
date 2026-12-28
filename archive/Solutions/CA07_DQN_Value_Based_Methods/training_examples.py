@@ -1,6 +1,6 @@
 """
 Deep Q-Networks (DQN) and Value-Based Methods - Training Examples and Implementations
-Computer Assignment 7 - Sharif University of Technology
+Computer Assignment 7
 Deep Reinforcement Learning Course
 
 This module provides comprehensive implementations of DQN variants including

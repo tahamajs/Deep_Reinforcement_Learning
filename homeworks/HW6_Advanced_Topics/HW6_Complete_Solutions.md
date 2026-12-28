@@ -3,7 +3,6 @@
 ## Multi-Armed and Contextual Bandits - Complete Solutions
 
 **Computer Engineering Department**  
-**Sharif University of Technology**  
 **Spring 2025**
 
 ---

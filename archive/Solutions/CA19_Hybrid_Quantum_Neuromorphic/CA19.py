@@ -77,7 +77,6 @@ print("📦 Package paths configured successfully")
 # 
 # ### 🎯 Course Details
 # - **Course**: Deep Reinforcement Learning
-# - **Institution**: Sharif University of Technology  
 # - **Semester**: Fall 2024
 # - **Assignment**: CA19 - Advanced Topics
 # 
