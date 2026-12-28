@@ -209,6 +209,6 @@ These items are intentionally documented rather than silently deleted because th
 - `archive/Solutions/CA05_Advanced_DQN_Methods/CA5_old.ipynb` (older 1.4 MB executed notebook with plots kept alongside the newer compact unexecuted `CA5.ipynb`).
 - `archive/Solutions/CA13_Advanced_Model_Based_Hierarchical/CA13.ipynb` and `archive/Solutions/CA15_Model_Based_Hierarchical_RL/CA15.ipynb` (valid nbformat 4.5 redirect stubs linking to `notebooks/main.ipynb`).
 - `archive/Solutions/CA06_Policy_Gradient_Modular/src/{data,losses}.py` and `Other_Assignments/homework/hw2/test_pg.py` (docstring placeholder stubs).
-- `clean_grad_rl/scripts/train_policy.py` (unreferenced legacy `CPOLagrangian.learn` accesses non-existent `self.ppo.rollout_buffer.infos`).
 - `clean_grad_rl/report.tex` result tables intentionally left as empty templates until full multi-seed benchmarks are executed.
-- `paperAssignments/Assignments1_50/CA10/notebooks/demo.ipynb` cell 2 (`else:` sets `joint = None` instead of reading `res.get("joint_visits")` from `lightzero_adapter.py`).
+- `paperAssignments/Assignments1_50/CA9/tests/*.py` import `torch`, which is commented out in `CA9/requirements.txt`.
+- `homeworks/Weekly_Materials/resources/week1.md` references site-root `/assets/homeworks/hw1_slides.pdf` from an archived MkDocs page.

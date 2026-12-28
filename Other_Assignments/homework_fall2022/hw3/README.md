@@ -257,4 +257,4 @@ The relevant sections are marked with `TODO`.
 
 You may also want to look through [scripts/run_hw3_dqn.py](cs285/scripts/run_hw3_dqn.py) and [scripts/run_hw3_actor_critic](cs285/scripts/run_hw3_actor_critic.py), though you will not need to edit this files beyond changing runtime arguments.
 
-See the [assignment PDF](cs285_hw3.pdf) for more details on what files to edit.
+See the [assignment PDF](cs285_fall2022_hw3.pdf) for more details on what files to edit.

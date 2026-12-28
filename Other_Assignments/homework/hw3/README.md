@@ -139,7 +139,7 @@ For Atari games, the environment is automatically wrapped with:
 
 ## References
 
-- [CS294-112 Homework 3 PDF](cs285_hw3.pdf)
+- CS294-112 Homework 3 PDF (`cs285_hw3.pdf`, not included in this folder)
 - Mnih, V., et al. (2015). Human-level control through deep reinforcement learning. Nature.
 - Mnih, V., et al. (2016). Asynchronous methods for deep reinforcement learning. ICML.
 - Schulman, J., et al. (2017). Proximal policy optimization algorithms. arXiv.

@@ -30,9 +30,9 @@
 \begin{itemize}[leftmargin=*]
     \item محیط مجازی: \verb|python3 -m venv .venv_runs| سپس \verb|source .venv_runs/bin/activate|.
     \item نصب وابستگی‌ها: \verb|pip install -r requirements.txt|
-    \item اجرای یک آزمایش: \verb|python scripts/run_experiment.py --chain value --algo dqn --env CartPole-v1 --steps 20000 --seed 0|
-    \item اجرای کل سوئیت: \verb|python scripts/run_suite.py --suite configs/suites/fast_5chain.yaml --mode full|
-    \item ساخت نمودار و جدول: \verb|python scripts/generate_plots.py| سپس \verb|python scripts/build_report_tables.py|
+    \item اجرای یک آزمایش: \verb|python3 scripts/run_experiment.py --chain value --algo dqn --env CartPole-v1 --steps 20000 --seed 0|
+    \item اجرای کل سوئیت: \verb|python3 scripts/run_suite.py --suite configs/suites/fast_5chain.yaml --mode full|
+    \item ساخت نمودار و جدول: \verb|python3 scripts/generate_plots.py| سپس \verb|python3 scripts/build_report_tables.py|
     \item خروجی‌ها در \verb|outputs/runs| و \verb|outputs/suite_reports| ذخیره می‌شوند.
 \end{itemize}
 

@@ -47,7 +47,7 @@ def make_model():
                      metrics=['accuracy'])
   return model
 
-"""### Test the model
+r"""### Test the model
 To confirm that the model is correct, we'll use it to solve a binary classification problem. The target function $f: \mathbb{R}^4 \rightarrow {0, 1}$ indicates whether the sum of the vector coordinates is positive:
 $$f(x) = \delta \left(\sum_{i=1}^4 x_i > 0 \right)$$
 
@@ -399,7 +399,7 @@ for (index, (data, name)) in enumerate(zip([reward_data, accuracy_data, loss_dat
 plt.savefig('expert_data_mean_%s.png' % mode, dpi=300)
 plt.show()
 
-"""## Problem 2: CMA-ES (25 pt)
+r"""## Problem 2: CMA-ES (25 pt)
 In this section, you will implement CMA-ES, a black-box optimization algorithm. You will then use CMA-ES to solve a reinforcement learning problem. In particular, the function you will maximize is
 $$\max_\theta J(\theta) = E_{\pi_\theta} \left[ \sum_t r(s_t, a_t) \right]$$
 """

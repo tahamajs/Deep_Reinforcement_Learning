@@ -29,10 +29,15 @@ python test_without_mujoco.py
 ```
 
 **📚 Documentation:**
-- **[QUICK_REFERENCE.txt](QUICK_REFERENCE.txt)** - ⭐ Quick commands
-- **[READY_TO_RUN.md](READY_TO_RUN.md)** - Latest status & commands
-- **[FINAL_GUIDE.md](FINAL_GUIDE.md)** - Complete guide with all options
 - **[MUJOCO_SETUP.md](MUJOCO_SETUP.md)** - MuJoCo installation guide
+
+**Other guide files in this folder (legacy overlapping quickstarts, retained for reference):**
+- [FINAL_GUIDE.md](FINAL_GUIDE.md)
+- [QUICK_REFERENCE.txt](QUICK_REFERENCE.txt)
+- [READY_TO_RUN.md](READY_TO_RUN.md)
+- [RUN_ME.md](RUN_ME.md)
+- [RUNNING_INSTRUCTIONS.md](RUNNING_INSTRUCTIONS.md)
+- [START_HERE.txt](START_HERE.txt)
 
 ---
 

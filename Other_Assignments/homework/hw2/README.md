@@ -209,6 +209,6 @@ pip install "tensorflow>=2.8.0,<2.16.0"
 
 ## References
 
-- [CS294-112 Homework 2 PDF](cs285_hw2.pdf)
+- [CS294-112 Homework 2 PDF](hw2_instructions.pdf)
 - Sutton, R. S., & Barto, A. G. (2018). Reinforcement Learning: An Introduction. MIT Press.
 - Schulman, J., Levine, S., Abbeel, P., Jordan, M., & Moritz, P. (2015). Trust region policy optimization. ICML.

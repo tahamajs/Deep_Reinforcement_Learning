@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: [3.10]
+        python: ["3.10"]
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
@@ -22,5 +22,7 @@ jobs:
           pip install -r paperAssignments/Assignments1_50/CA9/requirements.txt
       - name: Run tests
         working-directory: paperAssignments/Assignments1_50/CA9
+        env:
+          PYTHONPATH: ${{ github.workspace }}
         run: |
           python -m pytest tests -q

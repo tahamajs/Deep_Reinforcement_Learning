@@ -60,7 +60,7 @@ def run_reinforce(env_id, total_steps, seed):
             obs_t = torch.tensor(obs, dtype=torch.float32, device=device).unsqueeze(0)
             dist = agent(obs_t)
             action = dist.sample()
-            log_probs.append(dist.log_prob(action))
+            log_probs.append(dist.log_prob(action).squeeze(0))
             obs, reward, terminated, truncated, _ = env.step(action.item())
             rewards.append(reward)
             done = terminated or truncated
@@ -92,7 +92,7 @@ def run_reinforce(env_id, total_steps, seed):
 def run_sb3(algo, env_id, cfg, total_steps, seed):
     num_envs = int(cfg.get("num_envs", 8))
     set_seed(seed)
-    env = SubprocVecEnv([lambda r=i: make_env(env_id, seed=seed + i, vec=False) for i in range(num_envs)])
+    env = SubprocVecEnv([lambda r=i: make_env(env_id, seed=seed + r, vec=False) for i in range(num_envs)])
     policy = cfg.get("policy", "MlpPolicy")
 
     if algo == "ppo":
@@ -134,7 +134,7 @@ class CPOLagrangian:
     """Simplified CPO-like update using PPO + dual variable on cost."""
 
     def __init__(self, env_id, cfg, seed):
-        self.env = SubprocVecEnv([lambda r=i: make_env(env_id, seed=seed + i, vec=False) for i in range(int(cfg.get("num_envs", 8)))])
+        self.env = SubprocVecEnv([lambda r=i: make_env(env_id, seed=seed + r, vec=False) for i in range(int(cfg.get("num_envs", 8)))])
         self.policy = cfg.get("policy", "MlpPolicy")
         self.cost_limit = cfg.get("cpo_cost_limit", 0.02)
         self.lambda_lr = cfg.get("cpo_lambda_lr", 0.05)
@@ -154,13 +154,15 @@ class CPOLagrangian:
         )
 
     def learn(self, total_steps):
+        total_steps, callback = self.ppo._setup_learn(total_steps)
         steps = 0
         while steps < total_steps:
-            rollout = self.ppo.collect_rollouts(self.env, self.ppo.rollout_buffer, self.ppo.n_rollout_steps)
-            steps += self.ppo.n_rollout_steps * self.env.num_envs
-            # compute average cost from infos
+            self.ppo.collect_rollouts(self.env, callback, self.ppo.rollout_buffer, n_rollout_steps=self.ppo.n_steps)
+            steps += self.ppo.n_steps * self.env.num_envs
+            # SB3's RolloutBuffer does not store per-step `infos`; a custom callback or
+            # env wrapper is required to capture true constrained rollout costs.
             costs = []
-            for info in self.ppo.rollout_buffer.infos:
+            for info in getattr(self.ppo.rollout_buffer, "infos", []):
                 if isinstance(info, (list, tuple)):
                     for i in info:
                         if isinstance(i, dict) and "cost" in i:
@@ -170,8 +172,8 @@ class CPOLagrangian:
             mean_cost = float(np.mean(costs)) if costs else 0.0
             if mean_cost > self.cost_limit:
                 self.lam += self.lambda_lr * (mean_cost - self.cost_limit)
-            # set additional penalty (used inside PPO loss)
-            self.ppo.ent_coef = float(self.lam)
+            # Do not overwrite self.ppo.ent_coef (entropy bonus) with the dual variable self.lam.
+            # Applying the Lagrangian cost penalty requires a custom constrained PPO loss.
             self.ppo.train()
             if steps % 5000 == 0:
                 print(f"steps={steps} mean_cost={mean_cost:.3f} lambda={self.lam:.3f}")

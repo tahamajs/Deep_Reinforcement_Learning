@@ -55,7 +55,7 @@ def _mediawiki_row_with_attrs(separator, cell_values, colwidths, colaligns):
 def _latex_line_begin_tabular(colwidths, colaligns):
     alignment = { "left": "l", "right": "r", "center": "c", "decimal": "r" }
     tabular_columns_fmt = "".join([alignment.get(a, "l") for a in colaligns])
-    return "\\begin{tabular}{" + tabular_columns_fmt + "}\n\hline"
+    return "\\begin{tabular}{" + tabular_columns_fmt + "}\n\\hline"
 _table_formats = {"simple":
                   TableFormat(lineabove=Line("", "-", "  ", ""),
                               linebelowheader=Line("", "-", "  ", ""),
@@ -128,8 +128,8 @@ _table_formats = {"simple":
                               datarow=DataRow("", "\t", ""),
                               padding=0, with_header_hide=None)}
 tabulate_formats = list(sorted(_table_formats.keys()))
-_invisible_codes = re.compile("\x1b\[\d*m")
-_invisible_codes_bytes = re.compile(b"\x1b\[\d*m")
+_invisible_codes = re.compile(r"\x1b\[\d*m")
+_invisible_codes_bytes = re.compile(rb"\x1b\[\d*m")
 def simple_separated_format(separator):
     """Construct a simple TableFormat with columns separated by a separator.
 
