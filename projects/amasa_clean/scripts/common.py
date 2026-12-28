@@ -45,7 +45,12 @@ def resolve_config(args: argparse.Namespace) -> Dict[str, Any]:
 def make_env(cfg: Dict[str, Any], seed: int | None = None):
     scenario = cfg["scenario"]["type"]
     if scenario == "nominal":
-        return SuturingEnv(max_steps=cfg["env"]["max_steps"], seed=seed)
+        return SuturingEnv(
+            max_steps=cfg["env"]["max_steps"],
+            seed=seed,
+            safe_force=cfg["env"]["safe_force"],
+            safe_corridor=cfg["env"]["safe_corridor"],
+        )
 
     return make_scenario_env(
         scenario,

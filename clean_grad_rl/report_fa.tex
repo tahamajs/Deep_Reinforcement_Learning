@@ -28,7 +28,7 @@
 
 \section{چگونه بازتولید کنیم}
 \begin{itemize}[leftmargin=*]
-    \item محیط مجازی: \verb|python3.10 -m venv .venv_runs| سپس \verb|source .venv_runs/bin/activate|.
+    \item محیط مجازی: \verb|python3 -m venv .venv_runs| سپس \verb|source .venv_runs/bin/activate|.
     \item نصب وابستگی‌ها: \verb|pip install -r requirements.txt|
     \item اجرای یک آزمایش: \verb|python scripts/run_experiment.py --chain value --algo dqn --env CartPole-v1 --steps 20000 --seed 0|
     \item اجرای کل سوئیت: \verb|python scripts/run_suite.py --suite configs/suites/fast_5chain.yaml --mode full|

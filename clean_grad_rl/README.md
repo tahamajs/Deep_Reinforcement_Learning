@@ -122,4 +122,4 @@ PYTHONPATH=. pytest tests/test_integration_smoke.py -m slow
 - This root (`clean_grad_rl`) is the canonical implementation target.
 - Tracking is local-only (JSON/CSV/PNG).
 - Headline results should use 3 seeds (`0,1,2`) via suite config.
-- `run_suite.py` now performs environment preflight checks and marks unavailable tasks as `skipped`.
+- `scripts/run_suite.py` now performs environment preflight checks and marks unavailable tasks as `skipped`.

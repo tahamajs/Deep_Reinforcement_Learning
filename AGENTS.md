@@ -204,12 +204,11 @@ These items are intentionally documented rather than silently deleted because th
 
 - `homeworks/HW*/Homework-*-Template.zip` (14 template archives kept alongside extracted folders).
 - `Other_Assignments/berkeley-deep-RL-pytorch-solutions/hw1/cs285/{expert_data,policies/experts}/*.pkl`, `Other_Assignments/homework/hw1/experts/*.pkl`, and `Other_Assignments/homework_fall2022/hw1/cs285/{expert_data,policies/experts}/*.pkl` (CS285 reference expert datasets/policies).
-- `Other_Assignments/homework/hw2/*_{Baseline,RTG,Vanilla}_*/vars.pkl` and `Other_Assignments/homework/hw3/ac_*/` (historical run artifacts outside `logs/` — review whether to keep or remove).
 - `Other_Assignments/homework/hw1/` multiple overlapping guide docs (`FINAL_GUIDE.md`, `QUICK_REFERENCE.txt`, `READY_TO_RUN.md`, `RUN_ME.md`, `RUNNING_INSTRUCTIONS.md`, `START_HERE.txt`, `README.md`, `MUJOCO_SETUP.md`).
-- `homeworks/HW10_Multi_Agent/` nested duplicate copies of `BootstrapDQN` and `HW10_PPO-RND` across `base_code/` and `code/Task 1 .../Homework-10/`.
-- `archive/Solutions/CA13_Advanced_Model_Based_Hierarchical/CA13.ipynb` and `archive/Solutions/CA15_Model_Based_Hierarchical_RL/CA15.ipynb` (1-byte placeholder stubs referenced by `results/README.md` / `run.sh`).
-- `archive/Solutions/CA06_Policy_Gradient_Modular/src/{data,losses}.py` (0-byte files).
-- 25 legacy notebooks containing saved error tracebacks from earlier runs (re-run in a GPU/RL environment to regenerate clean outputs).
+- `homeworks/HW10_Multi_Agent/` nested duplicate copy of `BootstrapDQN` and `HW10_PPO-RND` inside `code/Task 1 Bootstrap DQN Variants/Homework-10/` (retained because `BootstrapDQN_HW.ipynb` runs `%pip install "Homework-10/BootstrapDQN"`).
+- `archive/Solutions/CA05_Advanced_DQN_Methods/CA5_old.ipynb` (older 1.4 MB executed notebook with plots kept alongside the newer compact unexecuted `CA5.ipynb`).
+- `archive/Solutions/CA13_Advanced_Model_Based_Hierarchical/CA13.ipynb` and `archive/Solutions/CA15_Model_Based_Hierarchical_RL/CA15.ipynb` (valid nbformat 4.5 redirect stubs linking to `notebooks/main.ipynb`).
+- `archive/Solutions/CA06_Policy_Gradient_Modular/src/{data,losses}.py` and `Other_Assignments/homework/hw2/test_pg.py` (docstring placeholder stubs).
+- `clean_grad_rl/scripts/train_policy.py` (unreferenced legacy `CPOLagrangian.learn` accesses non-existent `self.ppo.rollout_buffer.infos`).
 - `clean_grad_rl/report.tex` result tables intentionally left as empty templates until full multi-seed benchmarks are executed.
-- `projects/amasa_clean/scripts/train_hierarchical.py:52` accesses `env.max_steps` directly (works on Gymnasium 0.29; use `env.unwrapped.max_steps` for Gymnasium ≥ 1.0).
-- `projects/amasa_clean/scripts/common.py:48` constructs `SuturingEnv` with defaults for `nominal` without passing `cfg["env"]["safe_force"]` / `safe_corridor`.
+- `paperAssignments/Assignments1_50/CA10/notebooks/demo.ipynb` cell 2 (`else:` sets `joint = None` instead of reading `res.get("joint_visits")` from `lightzero_adapter.py`).
