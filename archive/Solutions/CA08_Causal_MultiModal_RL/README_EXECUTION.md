@@ -5,14 +5,14 @@
 ### Method 1: Using the Shell Script (Recommended)
 
 ```bash
-cd /Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA08_Causal_MultiModal_RL
+cd archive/Solutions/CA08_Causal_MultiModal_RL
 ./run.sh
 ```
 
 ### Method 2: Using Python Script
 
 ```bash
-cd /Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA08_Causal_MultiModal_RL
+cd archive/Solutions/CA08_Causal_MultiModal_RL
 python3 main.py
 ```
 

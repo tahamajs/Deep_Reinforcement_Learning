@@ -12,7 +12,7 @@ echo "🚀 Starting CA14 Advanced Deep Reinforcement Learning Project"
 echo "=============================================================="
 
 # Set up environment
-PROJECT_DIR="/Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA14_Offline_Safe_Robust_RL"
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$PROJECT_DIR"
 
 # Create necessary directories

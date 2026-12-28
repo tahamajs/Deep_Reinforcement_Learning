@@ -6,7 +6,7 @@ from pathlib import Path
 
 def _ensure_repo_in_path():
     repo_root = Path(__file__).resolve().parents[4]
-    ca8_src = repo_root / "paperAssignments" / "Assignments1-50" / "CA8" / "src"
+    ca8_src = repo_root / "paperAssignments" / "Assignments1_50" / "CA8" / "src"
     if str(ca8_src) not in sys.path:
         sys.path.insert(0, str(ca8_src))
 

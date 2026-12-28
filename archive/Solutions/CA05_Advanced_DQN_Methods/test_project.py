@@ -15,9 +15,7 @@ def test_project_structure():
 
     print("🔍 Testing Project Structure...")
 
-    project_dir = (
-        "/Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA05_Advanced_DQN_Methods"
-    )
+    project_dir = os.path.dirname(os.path.abspath(__file__))
 
     required_files = [
         "__init__.py",
@@ -105,9 +103,7 @@ def test_file_contents():
 
     print("\n📄 Testing File Contents...")
 
-    project_dir = (
-        "/Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA05_Advanced_DQN_Methods"
-    )
+    project_dir = os.path.dirname(os.path.abspath(__file__))
 
     # Test requirements.txt
     req_file = os.path.join(project_dir, "requirements.txt")
@@ -163,9 +159,7 @@ def test_imports():
 
     print("\n🐍 Testing Python Imports...")
 
-    project_dir = (
-        "/Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA05_Advanced_DQN_Methods"
-    )
+    project_dir = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, project_dir)
 
     try:
@@ -219,9 +213,7 @@ def generate_test_report():
     }
 
     # Save report
-    project_dir = (
-        "/Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA05_Advanced_DQN_Methods"
-    )
+    project_dir = os.path.dirname(os.path.abspath(__file__))
     report_file = os.path.join(project_dir, "results", "test_report.json")
 
     os.makedirs(os.path.dirname(report_file), exist_ok=True)

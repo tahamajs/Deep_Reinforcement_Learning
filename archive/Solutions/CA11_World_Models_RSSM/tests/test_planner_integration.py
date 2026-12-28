@@ -2,6 +2,7 @@ import sys
 import types
 import torch
 import importlib.util
+from pathlib import Path
 from types import SimpleNamespace
 
 
@@ -59,7 +60,7 @@ def test_dreamer_agent_planner_integration_smoke(tmp_path):
     sys.modules["planner"] = _make_dummy_planner_module()
 
     # load dreamer_agent module by path
-    path = "/Users/tahamajs/Documents/uni/DRL/archive/cleanup_20251213_135640Z/CAs/Solutions/CA11_World_Models_RSSM/agents/dreamer_agent.py"
+    path = str(Path(__file__).resolve().parent.parent / "agents" / "dreamer_agent.py")
     spec = importlib.util.spec_from_file_location("dreamer_agent", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)  # type: ignore

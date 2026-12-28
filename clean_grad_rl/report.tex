@@ -8,23 +8,22 @@
 \usepackage[table]{xcolor}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 \newcommand{\code}[1]{\texttt{#1}}
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
 \title{Graduate Deep Reinforcement Learning Paper Chains\\Experimental Report}
-\author{DRL Course Repository (projects/grad\_rl)}
+\author{DRL Course Repository (clean\_grad\_rl)}
 \date{\today}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-This report documents reproducible experimental baselines for five canonical paper chains in deep reinforcement learning: value-based, policy-gradient/trust-region, actor--critic with maximum entropy, model-based, and multi-agent. Each section details objectives, algorithms, default hyperparameters, evaluation protocols, and placeholders for results produced by the accompanying Python scripts in \code{projects/grad\_rl/}.
+This report documents reproducible experimental baselines for five canonical paper chains in deep reinforcement learning: value-based, policy-gradient/trust-region, actor--critic with maximum entropy, model-based, and multi-agent. Each section details objectives, algorithms, default hyperparameters, evaluation protocols, and result table templates for the accompanying Python scripts in \code{clean\_grad\_rl/}.
 \end{abstract}
 
 \section{How to Reproduce}
 \begin{enumerate}[leftmargin=*]
-    \item Create and activate a virtual environment, then install dependencies: \code{pip install -r projects/grad\_rl/requirements.txt}.
+    \item Create and activate a virtual environment, then install dependencies: \code{pip install -r clean\_grad\_rl/requirements.txt}.
     \item Run the desired script (examples in Table~\ref{tab:commands}); set \code{--seed} for determinism.
-    \item Results are saved under \code{projects/grad\_rl/outputs/<chain>/}. TensorBoard logs live in \code{projects/grad\_rl/outputs/tb/}.
+    \item Results are saved under \code{clean\_grad\_rl/outputs/<chain>/}. TensorBoard logs live in \code{clean\_grad\_rl/outputs/tb/}.
     \item Insert the produced metrics into the result tables below.
 \end{enumerate}
 
@@ -36,21 +35,21 @@ This report documents reproducible experimental baselines for five canonical pap
         \toprule
         Chain & Command \\
         \midrule
-        Value-based & \code{python projects/grad\_rl/scripts/train\_value.py --env ALE/Breakout-v5 --total-steps 200000} \\
-        Policy (PPO) & \code{python projects/grad\_rl/scripts/train\_policy.py --algo ppo --env HalfCheetah-v4 --total-steps 300000} \\
-        Policy (TRPO) & \code{python projects/grad\_rl/scripts/train\_policy.py --algo trpo --env Walker2d-v4} \\
-        Policy (CPO-lite) & \code{python projects/grad\_rl/scripts/train\_policy.py --algo cpo --env SafetyPointCircle0-v0} \\
-        Actor--Critic (SAC) & \code{python projects/grad\_rl/scripts/train\_actor\_critic.py --algo sac --env Pendulum-v1} \\
-        Model-based (Dyna-Q) & \code{python projects/grad\_rl/scripts/train\_model\_based.py --algo dyna-q} \\
-        Model-based (ME-TRPO) & \code{python projects/grad\_rl/scripts/train\_model\_based.py --algo me-trpo --env Pendulum-v1} \\
-        Multi-agent (QMIX) & \code{python projects/grad\_rl/scripts/train\_marl.py --algo qmix --iters 50} \\
-        Multi-agent (MADDPG) & \code{python projects/grad\_rl/scripts/train\_marl.py --algo maddpg --iters 50} \\
+        Value-based & \code{python3 clean\_grad\_rl/scripts/train\_value.py --env ALE/Breakout-v5 --total-steps 200000} \\
+        Policy (PPO) & \code{python3 clean\_grad\_rl/scripts/train\_policy.py --algo ppo --env HalfCheetah-v4 --total-steps 300000} \\
+        Policy (TRPO) & \code{python3 clean\_grad\_rl/scripts/train\_policy.py --algo trpo --env Walker2d-v4} \\
+        Policy (CPO-lite) & \code{python3 clean\_grad\_rl/scripts/train\_policy.py --algo cpo --env SafetyPointCircle0-v0} \\
+        Actor--Critic (SAC) & \code{python3 clean\_grad\_rl/scripts/train\_actor\_critic.py --algo sac --env Pendulum-v1} \\
+        Model-based (Dyna-Q) & \code{python3 clean\_grad\_rl/scripts/train\_model\_based.py --algo dyna-q} \\
+        Model-based (ME-TRPO) & \code{python3 clean\_grad\_rl/scripts/train\_model\_based.py --algo me-trpo --env Pendulum-v1} \\
+        Multi-agent (QMIX) & \code{python3 clean\_grad\_rl/scripts/train\_marl.py --algo qmix --iters 50} \\
+        Multi-agent (MADDPG) & \code{python3 clean\_grad\_rl/scripts/train\_marl.py --algo maddpg --iters 50} \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 \section{Experimental Setup}
-\textbf{Hardware}: specify CPU/GPU model and RAM.\\
+\textbf{Hardware}: record CPU/GPU model and RAM when running experiments.\\
 \textbf{Software}: Python 3.10+, PyTorch 2.2, Gymnasium 0.29, SB3 2.3, Ray 2.9.\\
 \textbf{Seeding}: all scripts accept \code{--seed}; vector envs offset seeds per worker.\\
 \textbf{Logging}: TensorBoard scalars for reward, loss, KL; JSON metrics saved alongside checkpoints.

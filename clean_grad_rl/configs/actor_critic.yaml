@@ -8,4 +8,4 @@ buffer_size: 200000
 gamma: 0.99
 tau: 0.005
 entropy_coef: 0.2
-save_path: "projects/grad_rl/outputs/actor_critic/model.zip"
+save_path: "outputs/actor_critic/model.zip"

@@ -31,8 +31,8 @@ This project is a from-scratch, multi-chain DRL framework designed for graduate 
 ## Installation
 
 ```bash
-cd /Users/tahamajs/Documents/uni/DRL/clean_grad_rl
-python3.10 -m venv .venv_runs
+cd clean_grad_rl
+python3 -m venv .venv_runs
 source .venv_runs/bin/activate
 pip install -r requirements.txt
 ```
@@ -40,7 +40,7 @@ pip install -r requirements.txt
 ## Single experiment
 
 ```bash
-PYTHONPATH=. python scripts/run_experiment.py \
+PYTHONPATH=. python3 scripts/run_experiment.py \
   --chain value \
   --algo dqn \
   --env CartPole-v1 \
@@ -57,7 +57,7 @@ Output location pattern:
 Smoke mode:
 
 ```bash
-PYTHONPATH=. python scripts/run_suite.py \
+PYTHONPATH=. python3 scripts/run_suite.py \
   --suite configs/suites/fast_5chain.yaml \
   --mode smoke
 ```
@@ -65,7 +65,7 @@ PYTHONPATH=. python scripts/run_suite.py \
 Full mode:
 
 ```bash
-PYTHONPATH=. python scripts/run_suite.py \
+PYTHONPATH=. python3 scripts/run_suite.py \
   --suite configs/suites/fast_5chain.yaml \
   --mode full
 ```
@@ -73,11 +73,12 @@ PYTHONPATH=. python scripts/run_suite.py \
 ## Analytics and report sync
 
 ```bash
-MPLBACKEND=Agg MPLCONFIGDIR=.mplconfig PYTHONPATH=. python scripts/generate_plots.py \
+mkdir -p /tmp/mplconfig
+MPLBACKEND=Agg MPLCONFIGDIR=/tmp/mplconfig PYTHONPATH=. python3 scripts/generate_plots.py \
   --suite-dir outputs/suite_reports \
   --runs-root outputs/runs
 
-python scripts/build_report_tables.py \
+python3 scripts/build_report_tables.py \
   --aggregate-csv outputs/suite_reports/tables/aggregate_metrics.csv \
   --out-root .
 ```

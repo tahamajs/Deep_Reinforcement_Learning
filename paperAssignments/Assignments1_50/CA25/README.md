@@ -36,7 +36,7 @@ python -m pip install -r requirements.txt
 2. Run the example experiment (from repo root):
 
 ```bash
-python -m paperAssignments.Assignments1-50.CA25.train --config configs/example.yaml
+python -m paperAssignments.Assignments1_50.CA25.train --config configs/example.yaml
 ```
 
 This will:

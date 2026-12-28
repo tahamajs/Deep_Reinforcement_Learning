@@ -30,7 +30,7 @@ class DQNAgent:
         if config.replay == "prioritized":
             from .prioritized_replay import PrioritizedReplayBuffer
 
-            self.memory = PrioritizedReplayBuffer(config.memory_size)
+            self.memory = PrioritizedReplayBuffer(config.memory_size, alpha=config.replay_alpha, beta=config.replay_beta)
         else:
             self.memory = ReplayBuffer(config.memory_size)
         self.epsilon = config.epsilon_start

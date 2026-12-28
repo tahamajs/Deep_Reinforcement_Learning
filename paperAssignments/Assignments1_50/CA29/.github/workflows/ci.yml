@@ -21,7 +21,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install dependencies
-        working-directory: paperAssignments/Assignments1-50/CA29
+        working-directory: paperAssignments/Assignments1_50/CA29
         run: |
           python -m pip install --upgrade pip
           pip install pytest numpy pyyaml gymnasium matplotlib pandas
@@ -29,7 +29,7 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
 
       - name: Run tests (fast)
-        working-directory: paperAssignments/Assignments1-50/CA29
+        working-directory: paperAssignments/Assignments1_50/CA29
         env:
           # Ensure smoke tests are skipped by default in CI
           RUN_SMOKE: '0'

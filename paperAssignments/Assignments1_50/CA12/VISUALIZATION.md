@@ -5,7 +5,7 @@ This file describes how to generate publication-quality figures from the demo ou
 1. Run the demo to produce checkpoints and eval returns:
 
 ```bash
-python -m paperAssignments.Assignments1-50.CA12.scripts.train_ra_u_obac --steps 2000
+python -m paperAssignments.Assignments1_50.CA12.scripts.train_ra_u_obac --steps 2000
 ```
 
 By default the demo writes checkpoints and an `eval_returns.csv` to:
@@ -14,15 +14,15 @@ By default the demo writes checkpoints and an `eval_returns.csv` to:
 2. Generate plots (requires pandas, matplotlib, seaborn):
 
 ```bash
-python paperAssignments/Assignments1-50/CA12/analysis/plot_results.py \
+python paperAssignments/Assignments1_50/CA12/analysis/plot_results.py \
   --ckpt_dir outputs/ca12_checkpoints \
-  --out_dir paperAssignments/Assignments1-50/CA12/pictures
+  --out_dir paperAssignments/Assignments1_50/CA12/pictures
 ```
 
 3. Files produced:
 
-- `paperAssignments/Assignments1-50/CA12/pictures/fig_eval_returns.png` — Eval return curve (raw + smoothed). By default the script uses a rolling median smoothing window (10% of points); you can post-process or change the window inside `analysis/plot_results.py`.
-- `paperAssignments/Assignments1-50/CA12/pictures/fig_losses.png` — Training loss curves (if you provide a loss CSV). The plotting script supports plotting multiple loss columns and a log y-axis.
+- `paperAssignments/Assignments1_50/CA12/pictures/fig_eval_returns.png` — Eval return curve (raw + smoothed). By default the script uses a rolling median smoothing window (10% of points); you can post-process or change the window inside `analysis/plot_results.py`.
+- `paperAssignments/Assignments1_50/CA12/pictures/fig_losses.png` — Training loss curves (if you provide a loss CSV). The plotting script supports plotting multiple loss columns and a log y-axis.
 
 Notes on confidence intervals and bootstrapping:
 - If you produce multiple seeds' `eval_returns.csv` files, you can compute per-step bootstrap CIs and plot shaded regions. We recommend aggregating into a single CSV with columns `steps,seed,avg_return` and then using `seaborn.lineplot(..., ci='boot', n_boot=1000)` or compute the median and percentile bands yourself.
@@ -37,7 +37,7 @@ If you prefer a Jupyter workflow, create a notebook that:
 
 5. Including figures in the paper
 
-Place the generated PNG files in `paperAssignments/Assignments1-50/CA12/pictures/` and reference them in `report.tex` (placeholders are already present).
+Place the generated PNG files in `paperAssignments/Assignments1_50/CA12/pictures/` and reference them in `report.tex` (placeholders are already present).
 
 
 

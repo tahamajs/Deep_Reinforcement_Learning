@@ -13,7 +13,7 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 # Project directory
-PROJECT_DIR="/Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA05_Advanced_DQN_Methods"
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$PROJECT_DIR"
 
 echo -e "${BLUE}========================================${NC}"

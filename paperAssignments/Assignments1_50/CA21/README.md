@@ -85,6 +85,7 @@ Deliverable checklist
 - `tests/` with basic tests
 - `README.md` with usage and hyperparameter table
 - `report.md` summarizing assumptions, experiments and how to reproduce results
+- `report.tex` (LaTeX) and a `Makefile` to build a PDF report (`make -C paperAssignments/Assignments1_50/CA21 report.pdf`)
 
 ## Usage ✅
 
@@ -317,6 +318,7 @@ Extra padding section:
 150.  Padding 150
 
 (End of CA21 README)
+
 
 
 

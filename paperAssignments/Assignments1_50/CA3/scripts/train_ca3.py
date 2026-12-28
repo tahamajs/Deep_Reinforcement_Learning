@@ -1,7 +1,7 @@
 """Non-interactive training script for CA3 REINFORCE demo.
 
 Run from repository root:
-python paperAssignments/Assignments1-50/CA3/scripts/train_ca3.py
+python paperAssignments/Assignments1_50/CA3/scripts/train_ca3.py
 
 This script runs a small number of episodes (default=20) suitable for CI or smoke tests.
 """

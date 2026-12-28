@@ -19,7 +19,7 @@ This package implements an Actor–Critic baseline extended with a value-ensembl
 2. Run tests:
 
    ```bash
-   cd paperAssignments/Assignments1-50/CA19
+   cd paperAssignments/Assignments1_50/CA19
    python -m pytest -q
    ```
 

@@ -10,7 +10,7 @@ import torch.optim as optim
 import yaml
 from sb3_contrib import TRPO
 
-from grad_rl import make_env, set_seed, evaluate_sb3
+from grad_rl.utils import make_env, set_seed, evaluate_sb3
 
 
 # --------------------------- Tabular Dyna-Q ---------------------------------
@@ -94,7 +94,7 @@ def me_trpo(env_id, cfg, seed):
         gamma=cfg.get("gamma", 0.99),
         gae_lambda=0.95,
         target_kl=0.01,
-        tensorboard_log="projects/grad_rl/outputs/tb/model_based",
+        tensorboard_log="outputs/tb/model_based",
         verbose=0,
         seed=seed,
     )
@@ -138,7 +138,7 @@ def me_trpo(env_id, cfg, seed):
 
 def parse_args():
     p = argparse.ArgumentParser(description="Model-based chain: Dyna-Q tabular and ME-TRPO ensemble")
-    p.add_argument("--config", default="projects/grad_rl/configs/model_based.yaml")
+    p.add_argument("--config", default="configs/model_based.yaml")
     p.add_argument("--algo", choices=["dyna-q", "me-trpo"], default=None)
     p.add_argument("--env", default=None)
     p.add_argument("--seed", type=int, default=1)
@@ -154,7 +154,7 @@ def main():
 
     if algo == "dyna-q":
         metrics = dyna_q(env_id, cfg, args.seed)
-        out = Path(cfg.get("save_path", "projects/grad_rl/outputs/model_based/dyna_q.json"))
+        out = Path(cfg.get("save_path", "outputs/model_based/dyna_q.json"))
         out.parent.mkdir(parents=True, exist_ok=True)
         with open(out, "w") as f:
             json.dump(metrics, f, indent=2)
@@ -162,7 +162,7 @@ def main():
         return
 
     model, metrics = me_trpo(cfg.get("trpo_env", env_id), cfg, args.seed)
-    out = Path(cfg.get("save_path", "projects/grad_rl/outputs/model_based/me_trpo.zip"))
+    out = Path(cfg.get("save_path", "outputs/model_based/me_trpo.zip"))
     out.parent.mkdir(parents=True, exist_ok=True)
     model.save(str(out))
     metrics_path = out.with_suffix(".metrics.json")

@@ -37,7 +37,7 @@ CA22 is a reproducible research scaffold intended for small research-style proje
 
 3. Run unit tests (from repo root):
 
-   pytest -q paperAssignments/Assignments1-50/CA22/tests
+   pytest -q paperAssignments/Assignments1_50/CA22/tests
 
 4. For quick debug runs, open `notebooks/demo.ipynb` and follow the notebook instructions (the notebook is designed for reproducible runs using `configs/debug.yaml`).
 
@@ -55,12 +55,24 @@ CA22 is a reproducible research scaffold intended for small research-style proje
 
 ## Report & Submission (template included) 📝
 
-A sample report template and a submission checklist are provided in `reports/REPORT_TEMPLATE.md`. Your final submission should include:
+A sample report template and a submission checklist are provided in `reports/REPORT_TEMPLATE.md` (also available as a LaTeX template: `reports/REPORT_TEMPLATE.tex`). An extended example report in LaTeX is provided at `reports/EXAMPLE_REPORT.tex` and can be compiled with the helper script `reports/build_report.sh`.
 
-- A short report (2–4 pages) following the template.
+Your final submission should include:
+
+- A short report (2–4 pages) following the template (PDF or LaTeX source).
 - Config file(s) used for experiments (YAML).
 - Key scripts or a notebook that reproduces the main results.
-- Figures and captions saved to `outputs/figures/`.
+- Figures and captions saved to `outputs/figures/` (referenced from the report).
+
+Building the LaTeX report (example):
+
+```sh
+# from repo root
+./reports/build_report.sh reports/EXAMPLE_REPORT.tex
+# or use latexmk directly: latexmk -pdf reports/EXAMPLE_REPORT.tex
+```
+
+If you do not have LaTeX installed, the Markdown report (`reports/REPORT_TEMPLATE.md`) is sufficient; otherwise, include both PDF and source `.tex` for full reproducibility.
 
 ---
 
@@ -105,6 +117,7 @@ If you find issues or want to extend the scaffold, open a PR or contact the cour
 
 
 Feel free to expand the scaffold with training loops and notebooks following the guidelines in the original brief.
+
 
 
 

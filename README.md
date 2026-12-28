@@ -41,32 +41,32 @@ python train.py --help          # when a script is provided
 ---
 ## 3) Repository Map (Top Level)
 - `archive/` – CAs CA01–CA19 with **Solutions** and answer-free notebooks in **No Answer**.
-- `CA_extra/` – Supplemental notebooks s20–s28 (advanced or make-up sessions).
-- `CA_extra_versions/` – Cleaned vs. pre-cleaned copies of the extra sessions.
-- `course_notes/` – Topic Markdown notes (bandits, exploration, hierarchical, imitation, meta, etc.).
-- `guests/` – Bios and summaries for invited lectures.
-- `homeworks/` – Core homework track HW1–HW14, weekly drills, special tasks, and term archives.
-- `notes_related/` – Numbered PDF lecture notes (1–19) aligned with slides.
-- `Other_Assisments/` – External/alternate assignment collections (Berkeley CS285 ports, deep RL class units, Fall 2022 homeworks, DL 2022 sets, etc.).
-- `paperAssignments/` – Paper-driven coding assignments (CA1–CA31 style) with prompts and requirements.
-- `projects/` – Standalone project codebases (`amasa`, `grad_rl`).
-- `QuestionsAndNotes/` – Session Q&A PDFs paired with slide sets.
-- `quizzes/` – Quiz solution PDFs.
-- `Slides/` – Lecture slide decks (1–19).
-- `summaries/` – One-page lecture summaries (10–19).
-- `Workshops/` – Six hands-on workshop folders with runnable notebooks.
+- `CA_extra/` – Supplemental notebooks `s20.ipynb`–`s28.ipynb` (9 notebooks for advanced or make-up sessions).
+- `clean_grad_rl/` – Canonical 5-chain research DRL framework with configs, scripts, tests, and LaTeX/PDF reports.
+- `course_notes/` – 17 topic Markdown notes (including `index.md`, bandits, exploration, value/policy-based, model-based, multi-agent, offline, hierarchical, imitation, inverse, meta).
+- `guests/` – 25 Markdown speaker notes plus 21 PDFs under `guests/guests/` for invited lectures.
+- `homeworks/` – Core homework track `HW1`–`HW14`, `Weekly_Materials`, `Tasks_Special_Projects`, `Poster-Proposal-Template`, and `archive/`.
+- `notes_related/` – 18 numbered PDF lecture notes (`1.pdf`–`18.pdf`).
+- `Other_Assignments/` – 6 external/alternate assignment collections (Berkeley CS285 PyTorch ports, Deep RL class units, Fall 2022 homeworks, DL 2022 sets, etc.).
+- `paperAssignments/` – Paper-driven coding assignments under `Assignments1_50/` with shared `prompts/`.
+- `projects/` – Standalone project codebase (`amasa_clean/`).
+- `QuestionsAndNotes/` – 34 session Q&A PDFs for sessions S01–S19 (`DRL_SXX.pdf` and `DRL_SXX_Q.pdf`, with minor gaps noted in its README).
+- `quizzes/` – 18 quiz solution PDFs spanning Quizzes 1–20 (Quizzes 14 and 18 not included).
+- `Slides/` – 19 lecture slide decks (`1.pdf`–`19.pdf`).
+- `summaries/` – 28 one-page lecture summaries (`Lecture_1_Summary.pdf`–`Lecture_28_Summary.pdf`).
+- `Workshops/` – 6 hands-on workshop folders with 12 runnable notebooks total.
 - `LICENSE` – MIT License.
 
-Every directory listed above now has its own README describing contents and how to run them.
+Every directory listed above has its own README describing contents and how to run them.
 
 ---
 ## 4) How to Pick Where to Begin
-- **Taking the course**: follow `homeworks/` in order; pair each HW with matching slide number and `course_notes/`.
+- **Taking the course**: follow `homeworks/` in order; pair each HW with matching slide number, `summaries/`, and `course_notes/`.
 - **Practicing concepts**: start with `archive/No Answer` notebooks, then check solutions under `archive/Solutions`.
-- **Research replication**: use `paperAssignments/` (choose the tree `Assignments1-50/` or `Assignments1_50/` based on the path expected by your notebook).
+- **Research replication**: use `paperAssignments/Assignments1_50/` and `paperAssignments/prompts/`.
 - **Workshop sprint**: open `Workshops/README.md` and run sessions sequentially (good for quick refreshers).
-- **External curricula**: browse `Other_Assisments/` and pick the set aligned with your course (e.g., `berkeley-deep-RL-pytorch-solutions/`).
-- **Project work**: see `projects/` for starting points; clone a project into a fresh branch/environment.
+- **External curricula**: browse `Other_Assignments/` and pick the set aligned with your course (e.g., `berkeley-deep-RL-pytorch-solutions/`).
+- **Project work**: start with `clean_grad_rl/` (5-chain research DRL framework) or `projects/amasa_clean/`; clone into a fresh branch/environment.
 
 ---
 ## 5) Assignment Workflows

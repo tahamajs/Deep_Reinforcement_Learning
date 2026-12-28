@@ -104,6 +104,8 @@ Makefile: use `make test` to run tests locally or `./scripts/run_tests.sh` for a
 
 See `REPORT.md` for a full template: abstract, related work, method descriptions, experimental setup, results, and reproducibility checklist.
 
+A full LaTeX paper is included as `paper.tex` with bibliography `references.bib` and a build script at `scripts/build_paper.sh`. Build locally with `make paper` or `./scripts/build_paper.sh` (requires pdflatex/latexmk and typical TeX packages).
+
 ---
 
 ## Contribution and coding conventions
@@ -121,6 +123,7 @@ This assignment code follows the repository's top-level license. Do not include 
 ---
 
 If you prefer, I can also prepare a PDF of the report or add a Makefile / script to run experiments in a reproducible manner. Let me know which you'd prefer. ✨
+
 
 
 

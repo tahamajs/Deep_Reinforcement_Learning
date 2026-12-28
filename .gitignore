@@ -129,22 +129,32 @@ dmypy.json
 .pyre/
 __pycache__
 
-# Virtualenvs (root-level and prefixed)
+# Virtualenvs (root-level and prefixed; avoid matching source envs/ directories)
 .venv*/
-.venv
-env*/
-venv*/
+/.venv
+/env*/
+/venv*/
+**/.venv*/
 
 # Project artifacts
 checkpoints/
-plots/
-data/
+/plots/
+/data/
 logs/
-outputs/
+/outputs/
 */__pycache__/
+.mplconfig/
+
+# TensorBoard logs
+events.out.tfevents*
+
+# Temp HTML previews
+*_tmp.html
 
 # LaTeX build outputs
 *.aux
+*.bbl
+*.blg
 *.fdb_latexmk
 *.fls
 *.lof
@@ -153,3 +163,4 @@ outputs/
 *.out
 *.toc
 *.pdf_tex
+*.xdv

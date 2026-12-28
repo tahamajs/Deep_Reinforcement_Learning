@@ -39,7 +39,7 @@ def run_maddpg(cfg):
 
 def main():
     parser = argparse.ArgumentParser(description="Multi-agent chain: QMIX and MADDPG on MPE simple_spread")
-    parser.add_argument("--config", default="projects/grad_rl/configs/marl.yaml")
+    parser.add_argument("--config", default="configs/marl.yaml")
     parser.add_argument("--algo", choices=["qmix", "maddpg"], default=None)
     parser.add_argument("--iters", type=int, default=None)
     args = parser.parse_args()
@@ -64,7 +64,7 @@ def main():
         if (i + 1) % 5 == 0:
             print(f"Iter {i+1}: reward {res['episode_reward_mean']:.2f}")
 
-    out_dir = Path(cfg.get("save_dir", "projects/grad_rl/outputs/marl"))
+    out_dir = Path(cfg.get("save_dir", "outputs/marl"))
     out_dir.mkdir(parents=True, exist_ok=True)
     trainer.save(str(out_dir / algo))
     with open(out_dir / f"{algo}_metrics.json", "w") as f:

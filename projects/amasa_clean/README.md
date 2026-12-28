@@ -28,7 +28,6 @@ AMASA-Complex v2 is a CPU-first, advanced course-scale reinforcement learning pr
 - `amasa/core/metrics.py` - summary and record exporters
 - `amasa/envs/suturing_base.py` - configurable suturing dynamics
 - `amasa/envs/scenarios.py` - nominal/perturbed/adversarial wrappers
-- `amasa/envs/curriculum.py` - phase scheduling helper
 - `amasa/offline/cql.py` - conservative Q-learning
 - `amasa/offline/iql.py` - implicit Q-learning
 - `amasa/online/sac_lagrangian.py` - constrained SAC baseline
@@ -43,10 +42,12 @@ AMASA-Complex v2 is a CPU-first, advanced course-scale reinforcement learning pr
 
 ## Install
 
+Run commands from the repository root:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r /Users/tahamajs/Documents/uni/DRL/projects/amasa_clean/requirements.txt
+pip install -r projects/amasa_clean/requirements.txt
 ```
 
 ## Legacy-compatible commands

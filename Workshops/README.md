@@ -3,12 +3,12 @@
 Six workshop folders with runnable notebooks focused on practice.
 
 ## Sessions
-- **Workshop-1-Material** – Intro notebooks (general RL warm-up, PyGame demo).
+- **Workshop-1-Material** – Intro notebooks (`Workshop1_Notebook.ipynb`, `Workshop1_PyGame.ipynb`; 2 notebooks).
 - **Workshop-2-Material** – DP, MC, TD, and DQN on LunarLander (4 notebooks).
-- **Workshop-3-Material** – Intermediate practice set.
-- **Workshop-4-Material** – Additional applied exercises.
-- **Workshop-5-Material** – Model-based planning drills: CEM, DynaQ, MCTS (+ assets).
-- **Workshop-6-Material** – Capstone workshop notebook.
+- **Workshop-3-Material** – Intermediate practice notebook (`Workshop3_Notebook.ipynb`; 1 notebook).
+- **Workshop-4-Material** – Applied exercises notebook (`Workshop4_Notebook.ipynb`; 1 notebook).
+- **Workshop-5-Material** – Model-based planning drills: `CEM.ipynb`, `DynaQ.ipynb`, `MCTS.ipynb` (3 notebooks + `assets/`).
+- **Workshop-6-Material** – Capstone workshop notebook (`Workshop6_Notebook.ipynb`; 1 notebook).
 
 ## How to run
 1. Create a fresh Python environment with PyTorch, Gymnasium, and Jupyter.

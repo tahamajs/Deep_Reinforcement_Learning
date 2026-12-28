@@ -11,4 +11,4 @@ kl_target: 0.01
 cpo_cost_limit: 0.02
 cpo_lambda_lr: 0.05
 total_steps: 200000
-save_path: "projects/grad_rl/outputs/policy/model.zip"
+save_path: "outputs/policy/model.zip"

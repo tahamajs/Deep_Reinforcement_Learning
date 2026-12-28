@@ -1,12 +1,10 @@
 # paperAssignments – Navigator (Updated: Feb 12, 2026)
 
-Use this guide to locate and run the paper-driven assignments. Two mirrored directory trees exist to preserve original path expectations; contents are identical unless noted.
+Use this guide to locate and run the paper-driven assignments.
 
 ## Directory map
-- `Assignments1-50/` – Primary tree of CA-style paper assignments (CA1–CA31 and beyond). Each subfolder has its own README and `requirements.txt`.
-- `Assignments1_50/` – Symlink-free copy of the same assignments; use this if your notebooks expect underscores instead of hyphens.
-- `prompts/` – Text/HTML prompts for the assignments.
-- `README_tmp.html` – HTML export of an earlier overview (kept for reference).
+- `Assignments1_50/` – Primary tree of CA-style paper assignments (`CA1` through `CA31`). Each subfolder has its own README and `requirements.txt`.
+- `prompts/` – Markdown prompts for the assignments.
 
 ## How to run a paper assignment
 1. Choose the assignment folder (e.g., `Assignments1_50/CA28`).

@@ -6,4 +6,4 @@ train_batch_size: 3200
 rollout_fragment_length: 32
 lr: 5e-4
 gamma: 0.99
-save_dir: "projects/grad_rl/outputs/marl"
+save_dir: "outputs/marl"

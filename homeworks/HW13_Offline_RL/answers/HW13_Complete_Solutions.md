@@ -1683,7 +1683,7 @@ As datasets become larger and more diverse, and as methods continue to improve, 
 Complete implementations of all algorithms are available at:
 
 ```
-/Users/tahamajs/Documents/uni/DRL/docs/homeworks/HW13_Offline_RL/code/
+homeworks/HW13_Offline_RL/code/
 ```
 
 **Contents:**

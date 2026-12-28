@@ -32,7 +32,7 @@
 
 ```bash
 # فعال‌سازی محیط مجازی
-source /Users/tahamajs/Documents/uni/DRL/venv/bin/activate
+source venv/bin/activate
 
 # اجرای کامل پروژه
 ./run.sh
@@ -42,7 +42,7 @@ source /Users/tahamajs/Documents/uni/DRL/venv/bin/activate
 
 ```bash
 # فعال‌سازی محیط مجازی
-source /Users/tahamajs/Documents/uni/DRL/venv/bin/activate
+source venv/bin/activate
 
 # اجرای اسکریپت سریع
 python quick_start.py
@@ -52,7 +52,7 @@ python quick_start.py
 
 ```bash
 # فعال‌سازی محیط مجازی
-source /Users/tahamajs/Documents/uni/DRL/venv/bin/activate
+source venv/bin/activate
 
 # تست ماژول‌ها
 python test_modules.py

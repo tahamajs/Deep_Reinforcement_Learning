@@ -863,8 +863,9 @@ print("=" * 70)
 # In[44]:
 
 
+import os
 import sys
-sys.path.append('/Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA19')
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 try:
     from quantum_rl import QuantumRLCircuit, QuantumEnhancedAgent, SpaceStationEnvironment, MissionTrainer
     print("✅ Advanced quantum RL modules imported successfully!")
@@ -1014,7 +1015,7 @@ except Exception as e:
 try:
     import sys
     import os
-    ca19_path = '/Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA19'
+    ca19_path = os.path.dirname(os.path.abspath(__file__))
     if ca19_path not in sys.path:
         sys.path.insert(0, ca19_path)
     from neuromorphic_rl import (
@@ -1170,7 +1171,7 @@ try:
     import sys
     import os
     import traceback
-    ca19_path = '/Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA19'
+    ca19_path = os.path.dirname(os.path.abspath(__file__))
     if ca19_path not in sys.path:
         sys.path.insert(0, ca19_path)
     from hybrid_quantum_classical_rl import HybridQuantumClassicalAgent

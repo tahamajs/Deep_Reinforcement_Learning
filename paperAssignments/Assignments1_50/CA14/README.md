@@ -1976,7 +1976,7 @@ python -m pip install -r dev-requirements.txt
 bash scripts/run_tests.sh
 ```
 
-(Alternatively, set PYTHONPATH manually: `PYTHONPATH=paperAssignments/Assignments1-50/CA14 python3 -m pytest paperAssignments/Assignments1-50/CA14/tests -q`.)
+(Alternatively, set PYTHONPATH manually: `PYTHONPATH=paperAssignments/Assignments1_50/CA14 python3 -m pytest paperAssignments/Assignments1_50/CA14/tests -q`.)
 
 These tests are lightweight shape- and API-checks (fast). If you want, I can add more coverage (e.g., replay, loss values, serialization).
 
@@ -1985,7 +1985,7 @@ These tests are lightweight shape- and API-checks (fast). If you want, I can add
 - From the assignment folder:
 
 ```bash
-cd paperAssignments/Assignments1-50/CA14
+cd paperAssignments/Assignments1_50/CA14
 pdflatex report.tex
 bibtex report
 pdflatex report.tex

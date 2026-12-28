@@ -16,7 +16,7 @@
 
 \title{AMASA-Complex v2: Full-Length Technical Report on Theory, Architecture, Safety, and Empirical Analysis}
 \author{\IEEEauthorblockN{Codex}\\
-\IEEEauthorblockA{Workspace: \texttt{/Users/tahamajs/Documents/uni/DRL/projects/amasa\_clean}}}
+\IEEEauthorblockA{Workspace: \texttt{projects/amasa\_clean}}}
 
 \begin{document}
 \maketitle
@@ -1365,19 +1365,19 @@ AMASA-Complex v2 now provides a complete, deeply analyzable project for safe RL 
 \appendices
 \section{Command Cookbook}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\footnotesize,breaklines=true]
-PYTHONPATH=/Users/tahamajs/Documents/uni/DRL \
-pytest -q /Users/tahamajs/Documents/uni/DRL/projects/amasa_clean/tests
+PYTHONPATH=. \
+pytest -q projects/amasa_clean/tests
 
-PYTHONPATH=/Users/tahamajs/Documents/uni/DRL \
-python3.10 -m projects.amasa_clean.scripts.run_experiment \
+PYTHONPATH=. \
+python3 -m projects.amasa_clean.scripts.run_experiment \
   --mode benchmark \
   --config projects/amasa_clean/configs/base.yaml \
   --preset smoke \
   --out_dir projects/amasa_clean/results/bench_smoke \
   --dataset data/amasa_offline.npz
 
-PYTHONPATH=/Users/tahamajs/Documents/uni/DRL \
-python3.10 -m projects.amasa_clean.scripts.run_experiment \
+PYTHONPATH=. \
+python3 -m projects.amasa_clean.scripts.run_experiment \
   --mode pid_sweep \
   --config projects/amasa_clean/configs/base.yaml \
   --preset smoke \

@@ -15,4 +15,4 @@ exploration_fraction: 0.1
 exploration_final_eps: 0.02
 dueling: true
 prioritized_replay: false
-save_path: "projects/grad_rl/outputs/value_dqn_cartpole/model.zip"
+save_path: "outputs/value_dqn_cartpole/model.zip"

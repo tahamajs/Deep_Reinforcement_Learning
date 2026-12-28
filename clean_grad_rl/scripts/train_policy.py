@@ -14,12 +14,12 @@ from stable_baselines3.common.callbacks import ProgressBarCallback
 from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv
 from stable_baselines3.common.monitor import Monitor
 
-from grad_rl import make_env, set_seed, evaluate_sb3
+from grad_rl.utils import make_env, set_seed, evaluate_sb3
 
 
 def parse_args():
     p = argparse.ArgumentParser(description="Policy-gradient chain: REINFORCE / PPO / TRPO / CPO-lite")
-    p.add_argument("--config", default="projects/grad_rl/configs/policy.yaml")
+    p.add_argument("--config", default="configs/policy.yaml")
     p.add_argument("--algo", choices=["reinforce", "ppo", "trpo", "cpo"], default=None)
     p.add_argument("--env", default=None)
     p.add_argument("--total-steps", type=int, default=None)
@@ -105,7 +105,7 @@ def run_sb3(algo, env_id, cfg, total_steps, seed):
             gamma=cfg.get("gamma", 0.99),
             gae_lambda=cfg.get("lam", 0.95),
             clip_range=cfg.get("clip_range", 0.2),
-            tensorboard_log="projects/grad_rl/outputs/tb/policy",
+            tensorboard_log="outputs/tb/policy",
             verbose=1,
             seed=seed,
         )
@@ -118,7 +118,7 @@ def run_sb3(algo, env_id, cfg, total_steps, seed):
             gamma=cfg.get("gamma", 0.99),
             gae_lambda=cfg.get("lam", 0.95),
             target_kl=cfg.get("kl_target", 0.01),
-            tensorboard_log="projects/grad_rl/outputs/tb/policy",
+            tensorboard_log="outputs/tb/policy",
             verbose=1,
             seed=seed,
         )
@@ -148,7 +148,7 @@ class CPOLagrangian:
             gamma=cfg.get("gamma", 0.99),
             gae_lambda=cfg.get("lam", 0.95),
             clip_range=cfg.get("clip_range", 0.2),
-            tensorboard_log="projects/grad_rl/outputs/tb/policy",
+            tensorboard_log="outputs/tb/policy",
             verbose=0,
             seed=seed,
         )
@@ -193,11 +193,11 @@ def main():
     env_id = args.env or cfg.get("env", "CartPole-v1")
     total_steps = args.total_steps or cfg.get("total_steps", 200_000)
 
-    Path("projects/grad_rl/outputs", "tb", "policy").mkdir(parents=True, exist_ok=True)
+    Path("outputs", "tb", "policy").mkdir(parents=True, exist_ok=True)
 
     if algo == "reinforce":
         metrics = run_reinforce(env_id, total_steps, args.seed)
-        out_path = Path(cfg.get("save_path", "projects/grad_rl/outputs/policy/reinforce.json"))
+        out_path = Path(cfg.get("save_path", "outputs/policy/reinforce.json"))
         out_path.parent.mkdir(parents=True, exist_ok=True)
         with open(out_path, "w") as f:
             json.dump(metrics, f, indent=2)
@@ -207,7 +207,7 @@ def main():
     if algo == "cpo":
         agent = CPOLagrangian(env_id, cfg, args.seed)
         agent.learn(total_steps)
-        out = Path(cfg.get("save_path", "projects/grad_rl/outputs/policy/cpo.zip"))
+        out = Path(cfg.get("save_path", "outputs/policy/cpo.zip"))
         out.parent.mkdir(parents=True, exist_ok=True)
         agent.save(str(out))
         metrics = agent.eval()
@@ -220,7 +220,7 @@ def main():
         return
 
     model, metrics = run_sb3(algo, env_id, cfg, total_steps, args.seed)
-    out_path = Path(cfg.get("save_path", "projects/grad_rl/outputs/policy/model.zip"))
+    out_path = Path(cfg.get("save_path", "outputs/policy/model.zip"))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     model.save(str(out_path))
     metrics["algo"] = algo

@@ -13,7 +13,7 @@ def parse_args():
     p.add_argument(
         "--sweep-file",
         type=str,
-        default="paperAssignments/Assignments1-50/CA8/wandb_sweep.yaml",
+        default="paperAssignments/Assignments1_50/CA8/wandb_sweep.yaml",
     )
     p.add_argument(
         "--count", type=int, default=1, help="number of agents to run via wandb agent"

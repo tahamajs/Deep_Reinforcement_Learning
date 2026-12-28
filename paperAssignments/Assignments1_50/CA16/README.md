@@ -26,7 +26,7 @@ python -m pip install torch numpy pytest
 2. Run tests from the repository root:
 
 ```bash
-pytest paperAssignments/Assignments1-50/CA16/tests
+pytest paperAssignments/Assignments1_50/CA16/tests
 ```
 
 3. Example usage in a notebook:
