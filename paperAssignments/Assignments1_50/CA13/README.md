@@ -26,7 +26,7 @@ Follow these steps to create a reproducible environment and run the training sca
 3. Run unit tests:
 
    ```bash
-   cd paperAssignments/Assignments1-50/CA13
+   cd paperAssignments/Assignments1_50/CA13
    pytest -q
    ```
 

@@ -15,7 +15,7 @@ python -m pip install -r requirements.txt
 Run the lightweight demo (guarded main):
 
 ```bash
-python -m paperAssignments.Assignments1-50.CA12.scripts.train_ra_u_obac --steps 2000
+python -m paperAssignments.Assignments1_50.CA12.scripts.train_ra_u_obac --steps 2000
 ```
 
 Run tests:
@@ -27,7 +27,7 @@ python -m pytest -q
 Generate visualizations (see `VISUALIZATION.md` for details):
 
 ```bash
-python paperAssignments/Assignments1-50/CA12/analysis/plot_results.py --ckpt_dir outputs/ca12_checkpoints --out_dir paperAssignments/Assignments1-50/CA12/pictures
+python paperAssignments/Assignments1_50/CA12/analysis/plot_results.py --ckpt_dir outputs/ca12_checkpoints --out_dir paperAssignments/Assignments1_50/CA12/pictures
 ```
 
 Build the report PDF (requires LaTeX):
@@ -521,7 +521,7 @@ python -m pip install -r requirements.txt
 2. Run the minimal demo (CPU):
 
 ```bash
-python -m paperAssignments.Assignments1-50.CA12.scripts.train_ra_u_obac --steps 2000
+python -m paperAssignments.Assignments1_50.CA12.scripts.train_ra_u_obac --steps 2000
 ```
 
 Checkpoints and evaluation returns are written to `outputs/ca12_checkpoints/`.

@@ -29,12 +29,19 @@ Figures used in this example can be generated using the included script:
 python scripts/make_placeholder_figures.py --out outputs/example_run/pictures
 ```
 
+You can compute final metrics (RMSE, MSE, accuracy, confusion matrix) from saved predictions using the provided utility:
+
+```bash
+python scripts/compute_metrics.py --pred outputs/example_run/predictions.npz --out outputs/example_run
+```
+
+This will write `metrics.json` into `outputs/example_run` and `confusion_matrix.png` into `outputs/example_run/pictures/` (if classification).
+
 Example figure captions to include in your final report:
 - `loss.png`: "Training and validation loss across epochs; config `configs/example.yaml` (epochs=5, lr=1e-3)."
 - `predictions.png`: "True vs predicted (regression) with dashed $y=x$ reference; RMSE=0.XX."
 
 > Replace the above numbers with actual metrics from your run.
-
 ## 5 Discussion
 This smoke test confirms the training pipeline, artifact saving, and that the unit tests pass. For a full study, run multiple seeds and report mean ± std.
 
@@ -42,5 +49,5 @@ This smoke test confirms the training pipeline, artifact saving, and that the un
 Run the training command with the example config to reproduce this example, then copy plots and values into the report.
 
 ```bash
-python -m paperAssignments.Assignments1-50.CA25.train --config configs/example.yaml
+python -m paperAssignments.Assignments1_50.CA25.train --config configs/example.yaml
 ```

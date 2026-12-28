@@ -139,7 +139,7 @@ def main():
     
     env = gym.make("CartPole-v1")
     
-    action_dim = 1 : Use 1 instead of env.action_space.n
+    action_dim = 1  # Use 1 instead of env.action_space.n
     
     print("Generating offline dataset...")
     states, actions, rewards, next_states, dones = generate_offline_dataset(env, num_episodes=100)

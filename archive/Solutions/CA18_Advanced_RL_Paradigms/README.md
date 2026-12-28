@@ -2,6 +2,12 @@
 
 A modular Python package implementing cutting-edge reinforcement learning algorithms including quantum-enhanced RL, world models, multi-agent systems, causal RL, federated learning, and advanced safety mechanisms.
 
+## Documentation Index
+
+- [README.md](README.md) — Package overview, quick start, module layout, API examples, and experiment runners.
+- [SETUP_GUIDE.md](SETUP_GUIDE.md) — Detailed setup instructions, troubleshooting, usage examples, generated outputs, and next steps.
+- [PROJECT_STATUS.md](PROJECT_STATUS.md) — Module-by-module completion matrix, implemented features, infrastructure, quality metrics, and output inventory.
+
 ## Overview
 
 This package transforms the monolithic CA18.ipynb notebook into a clean, maintainable, and reusable codebase. It implements advanced RL paradigms that go beyond traditional approaches:

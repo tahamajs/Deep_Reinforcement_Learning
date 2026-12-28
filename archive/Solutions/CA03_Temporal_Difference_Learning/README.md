@@ -312,5 +312,4 @@ To extend this implementation:
 
 ## License
 
-This project is provided for educational purposes. Feel free to use and modify the code for learning and research.</content>
-<parameter name="filePath">/Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA3/README.md
+This project is provided for educational purposes. Feel free to use and modify the code for learning and research.

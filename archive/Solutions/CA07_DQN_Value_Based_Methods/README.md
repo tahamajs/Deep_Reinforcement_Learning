@@ -327,4 +327,4 @@ Contributions are welcome! Please ensure that any new code adheres to the projec
 
 ## License
 
-This project is part of the Deep Reinforcement Learning course materials at Sharif University of Technology.
+This project is part of the Deep Reinforcement Learning course materials.

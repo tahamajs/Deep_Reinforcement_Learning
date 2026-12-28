@@ -9,7 +9,7 @@ Not intended to be a full research harness; it's a readable reference implementa
 for smoke tests and extend for large-scale experiments.
 
 Usage examples:
-    python train.py --config paperAssignments/Assignments1-50/CA1/config.yaml
+    python train.py --config paperAssignments/Assignments1_50/CA1/config.yaml
     python train.py --env CartPole-v1 --steps 20000 --batch 64
 
 """

@@ -5,7 +5,11 @@ echo "🚀 CA17 Quick Demo - Next-Generation Deep Reinforcement Learning"
 echo "==============================================================="
 
 # Activate virtual environment
-source /Users/tahamajs/Documents/uni/DRL/venv/bin/activate
+if [ -f "venv/bin/activate" ]; then
+    source venv/bin/activate
+elif [ -f ".venv/bin/activate" ]; then
+    source .venv/bin/activate
+fi
 
 # Set up environment
 export PYTHONPATH="${PYTHONPATH}:$(pwd)"

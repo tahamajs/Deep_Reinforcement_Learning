@@ -1,6 +1,6 @@
 """
 Policy Gradient Methods - Training Examples and Implementations
-Computer Assignment 6 - Sharif University of Technology
+Computer Assignment 6
 Deep Reinforcement Learning Course
 
 This module provides comprehensive implementations of policy gradient methods

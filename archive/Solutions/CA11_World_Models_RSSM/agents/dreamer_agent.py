@@ -248,12 +248,12 @@ class DreamerAgent:
                             try:
                                 losses = self.update_actor_critic_from_branches(branches)
                                 if losses:
-                                    print(f\"[Planner] step={self.step} planner update actor_loss={losses.get('actor_loss'):.4f} critic_loss={losses.get('critic_loss'):.4f}\")
+                                    print(f"[Planner] step={self.step} planner update actor_loss={losses.get('actor_loss'):.4f} critic_loss={losses.get('critic_loss'):.4f}")
                             except Exception:
                                 # fallback logging if update fails
                                 if branches:
                                     top_ret = branches[0].ret
-                                    print(f\"[Planner] step={self.step} triggered. top_branch_return={top_ret:.3f}\")
+                                    print(f"[Planner] step={self.step} triggered. top_branch_return={top_ret:.3f}")
         except Exception:
             # swallow planner exceptions to avoid breaking world-model training
             pass

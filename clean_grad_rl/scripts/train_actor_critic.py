@@ -7,12 +7,12 @@ from sb3_contrib import TRPO
 from stable_baselines3 import A2C, SAC
 from stable_baselines3.common.callbacks import ProgressBarCallback
 
-from grad_rl import make_env, set_seed, evaluate_sb3
+from grad_rl.utils import make_env, set_seed, evaluate_sb3
 
 
 def parse_args():
     p = argparse.ArgumentParser(description="Actor-Critic chain: A3C (A2C stand-in) and SAC")
-    p.add_argument("--config", default="projects/grad_rl/configs/actor_critic.yaml")
+    p.add_argument("--config", default="configs/actor_critic.yaml")
     p.add_argument("--algo", choices=["a3c", "sac"], default=None)
     p.add_argument("--env", default=None)
     p.add_argument("--total-steps", type=int, default=None)
@@ -31,7 +31,7 @@ def run_a3c(env_id, cfg, total_steps, seed):
         n_steps=5,
         gamma=cfg.get("gamma", 0.99),
         gae_lambda=cfg.get("lam", 0.95),
-        tensorboard_log="projects/grad_rl/outputs/tb/actor_critic",
+        tensorboard_log="outputs/tb/actor_critic",
         verbose=1,
         seed=seed,
     )
@@ -51,7 +51,7 @@ def run_sac(env_id, cfg, total_steps, seed):
         tau=cfg.get("tau", 0.005),
         gamma=cfg.get("gamma", 0.99),
         ent_coef=cfg.get("entropy_coef", "auto"),
-        tensorboard_log="projects/grad_rl/outputs/tb/actor_critic",
+        tensorboard_log="outputs/tb/actor_critic",
         verbose=1,
         seed=seed,
     )
@@ -73,7 +73,7 @@ def main():
     else:
         model, metrics = run_sac(env_id, cfg, total_steps, args.seed)
 
-    out = Path(cfg.get("save_path", f"projects/grad_rl/outputs/actor_critic/{algo}.zip"))
+    out = Path(cfg.get("save_path", f"outputs/actor_critic/{algo}.zip"))
     out.parent.mkdir(parents=True, exist_ok=True)
     model.save(str(out))
     metrics["algo"] = algo

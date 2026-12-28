@@ -938,8 +938,10 @@ def create_advanced_quantum_visualizations(results: Dict):
                 f'{value:.3f}', ha='center', va='bottom')
     
     plt.tight_layout()
-    plt.savefig('/Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA18_Advanced_RL_Paradigms/visualizations/advanced_quantum_algorithms.png', 
-                dpi=300, bbox_inches='tight')
+    from pathlib import Path
+    out_path = Path(__file__).resolve().parent.parent / "visualizations" / "advanced_quantum_algorithms.png"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    plt.savefig(out_path, dpi=300, bbox_inches='tight')
     plt.show()
     
     print("Advanced quantum algorithms visualization saved!")

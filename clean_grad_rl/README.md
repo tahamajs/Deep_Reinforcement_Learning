@@ -1,46 +1,55 @@
-# Research-Grade Deep RL Framework (Clean Project Root)
+# Research-Grade Deep RL Framework (`clean_grad_rl/`)
 
-This project is a from-scratch, multi-chain DRL framework designed for graduate research workflows under practical laptop constraints.
+A from-scratch, multi-chain Deep Reinforcement Learning framework designed for graduate research workflows under practical CPU/laptop constraints. This directory is the canonical framework root (see [`../AGENTS.md`](../AGENTS.md)).
 
-## What is implemented
+## Algorithm Chains
 
-- 5 chains, one unified interface:
-  - `value`: `dqn`, `rainbow_lite`
-  - `policy`: `reinforce`, `ppo`, `trpo_lite`, `cpo_lite`
-  - `actor_critic`: `a2c`, `sac`
-  - `model_based`: `dyna_q`, `mbpo_lite`
-  - `marl`: `ippo`, `qmix_lite`
-- Standard result schema in JSON for all runs
-- Suite runner with seed sweeps and smoke/full budgets
-- Plot and aggregate table generation
-- Auto-filled English + Persian LaTeX reports
+Five algorithm chains share one unified runner, JSON result schema, benchmark suite, and LaTeX table pipeline:
 
-## Project layout
+| Chain | Algorithms | Default Config | Suite Env(s) (`fast_5chain.yaml`) | Implementation | Report Table |
+|---|---|---|---|---|---|
+| `value` | `dqn`, `rainbow_lite` | [`configs/chains/value.yaml`](configs/chains/value.yaml) | `CartPole-v1`, `LunarLander-v2` | [`grad_rl/algorithms/value/dqn.py`](grad_rl/algorithms/value/dqn.py) | [`report_table_dqn.tex`](report_table_dqn.tex) |
+| `policy` | `reinforce`, `ppo`, `trpo_lite`, `cpo_lite` | [`configs/chains/policy.yaml`](configs/chains/policy.yaml) | `CartPole-v1`, `MountainCarContinuous-v0` | [`grad_rl/algorithms/policy/`](grad_rl/algorithms/policy/) | [`report_table_policy.tex`](report_table_policy.tex) |
+| `actor_critic` | `a2c`, `sac` | [`configs/chains/actor_critic.yaml`](configs/chains/actor_critic.yaml) | `Pendulum-v1` | [`grad_rl/algorithms/actor_critic/`](grad_rl/algorithms/actor_critic/) | [`report_table_ac.tex`](report_table_ac.tex) |
+| `model_based` | `dyna_q`, `mbpo_lite` | [`configs/chains/model_based.yaml`](configs/chains/model_based.yaml) | `CliffWalking-v0`, `Pendulum-v1` | [`grad_rl/algorithms/model_based/`](grad_rl/algorithms/model_based/) | [`report_table_model.tex`](report_table_model.tex) |
+| `marl` | `ippo`, `qmix_lite` | [`configs/chains/marl.yaml`](configs/chains/marl.yaml) | `simple_spread_v3` | [`grad_rl/algorithms/marl/`](grad_rl/algorithms/marl/) | [`report_table_marl.tex`](report_table_marl.tex) |
 
-- `grad_rl/core/`: config, buffers, networks, metrics, logging, schedules
-- `grad_rl/algorithms/*`: algorithm implementations by chain
-- `grad_rl/envs/`: environment adapters/utilities
+Compiled bilingual reports:
+- **English**: [`university_project.pdf`](university_project.pdf) (built from [`university_project.tex`](university_project.tex) + [`references.bib`](references.bib))
+- **Persian**: [`report_fa.pdf`](report_fa.pdf) (built from [`report_fa.tex`](report_fa.tex))
+- Additional LaTeX sources: [`report.tex`](report.tex) and [`solutions.tex`](solutions.tex)
+
+## Project Layout
+
+- `grad_rl/core/`: `buffers.py`, `config.py`, `logging.py`, `metrics.py`, `networks.py`, `schedulers.py`, `seeding.py`
+- `grad_rl/algorithms/`: implementations grouped by chain (`value/`, `policy/`, `actor_critic/`, `model_based/`, `marl/`)
+- `grad_rl/envs/`: environment adapters and `make_env` entrypoint (`grad_rl/envs/__init__.py`)
+- `grad_rl/utils.py`: shared utility helpers
+- `configs/chains/*.yaml`: chain and algorithm default configs
+- `configs/suites/fast_5chain.yaml`: 3-seed benchmark matrix across all 5 chains (smoke & full budgets)
+- `configs/`: standalone legacy configs (`value_dqn.yaml`, `policy.yaml`, `actor_critic.yaml`, `model_based.yaml`, `marl.yaml`)
 - `scripts/run_experiment.py`: unified single-run entrypoint
-- `scripts/run_suite.py`: benchmark matrix runner
-- `scripts/generate_plots.py`: figures + aggregate CSV
-- `scripts/build_report_tables.py`: LaTeX table fragments from aggregate CSV
-- `configs/chains/*.yaml`: chain+algo default configs
-- `configs/suites/fast_5chain.yaml`: full benchmark matrix (3 seeds)
-- `tests/`: unit and smoke tests
+- `scripts/run_suite.py`: benchmark matrix runner with preflight checks
+- `scripts/generate_plots.py`: figures + aggregate CSV generator
+- `scripts/build_report_tables.py`: LaTeX table fragment generator
+- `scripts/train_*.py`: chain-specific runner scripts (`train_value.py`, `train_policy.py`, `train_actor_critic.py`, `train_model_based.py`, `train_marl.py`)
+- `tests/`: 6 pytest modules (`test_bellman_and_nstep.py`, `test_buffers.py`, `test_integration_smoke.py`, `test_policy_objectives.py`, `test_qmix_monotonic.py`, `test_sac_alpha.py`)
+- [`Makefile`](Makefile), [`pytest.ini`](pytest.ini), [`requirements.txt`](requirements.txt)
 
 ## Installation
 
+Run commands below from inside `clean_grad_rl/`:
+
 ```bash
-cd /Users/tahamajs/Documents/uni/DRL/clean_grad_rl
-python3.10 -m venv .venv_runs
+python3 -m venv .venv_runs
 source .venv_runs/bin/activate
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
-## Single experiment
+## Single Experiment
 
 ```bash
-PYTHONPATH=. python scripts/run_experiment.py \
+PYTHONPATH=. python3 scripts/run_experiment.py \
   --chain value \
   --algo dqn \
   --env CartPole-v1 \
@@ -48,77 +57,90 @@ PYTHONPATH=. python scripts/run_experiment.py \
   --seed 0
 ```
 
-Output location pattern:
+Default output path pattern:
 
-`outputs/runs/<chain>/<algo>/<env>/seed_<n>/metrics.json`
+```text
+outputs/runs/<chain>/<algo>/<env>/seed_<n>/metrics.json
+```
 
-## Suite execution
+Optional flags: `--config`, `--out-dir`, `--episodes` (for episodic tasks such as `dyna_q`).
+
+## Suite Execution
 
 Smoke mode:
 
 ```bash
-PYTHONPATH=. python scripts/run_suite.py \
+PYTHONPATH=. python3 scripts/run_suite.py \
   --suite configs/suites/fast_5chain.yaml \
   --mode smoke
 ```
 
-Full mode:
+Full mode (3 seeds: `0, 1, 2`):
 
 ```bash
-PYTHONPATH=. python scripts/run_suite.py \
+PYTHONPATH=. python3 scripts/run_suite.py \
   --suite configs/suites/fast_5chain.yaml \
   --mode full
 ```
 
-## Analytics and report sync
+`scripts/run_suite.py` runs environment preflight checks and marks unavailable environments as `skipped` in the suite manifest. Additional flags: `--out-root`, `--max-runs`, `--timeout-sec`.
+
+## Analytics & Report Sync
 
 ```bash
-MPLBACKEND=Agg MPLCONFIGDIR=.mplconfig PYTHONPATH=. python scripts/generate_plots.py \
+mkdir -p /tmp/mplconfig
+MPLBACKEND=Agg MPLCONFIGDIR=/tmp/mplconfig PYTHONPATH=. python3 scripts/generate_plots.py \
   --suite-dir outputs/suite_reports \
   --runs-root outputs/runs
 
-python scripts/build_report_tables.py \
+python3 scripts/build_report_tables.py \
   --aggregate-csv outputs/suite_reports/tables/aggregate_metrics.csv \
   --out-root .
 ```
 
-Generated artifacts:
+Or via [`Makefile`](Makefile):
 
+```bash
+make analytics
+```
+
+Generated artifacts (written to git-ignored `outputs/` except table fragments):
 - Figures: `outputs/suite_reports/figures/*.png`
 - Aggregate CSV: `outputs/suite_reports/tables/aggregate_metrics.csv`
-- Table fragments: `report_table_*.tex`
+- Table fragments: `report_table_{dqn,policy,ac,model,marl}.tex`
 
-## Compile reports
+## Compile Reports
 
-English:
+English ([`university_project.pdf`](university_project.pdf)):
 
 ```bash
 latexmk -pdf university_project.tex
 ```
 
-Persian:
+Persian ([`report_fa.pdf`](report_fa.pdf)):
 
 ```bash
 latexmk -xelatex report_fa.tex
 ```
+
+Or build both with `make pdf`, and remove LaTeX build artifacts with `make clean` (never commit `*.aux`, `*.bbl`, `*.fls`, `*.xdv`, etc.).
 
 ## Tests
 
 Fast unit tests:
 
 ```bash
-PYTHONPATH=. pytest tests -k "not slow"
+PYTHONPATH=. python3 -m pytest tests -k "not slow"
 ```
 
-Smoke integration test:
+Slow integration smoke test (marker defined in [`pytest.ini`](pytest.ini)):
 
 ```bash
-PYTHONPATH=. pytest tests/test_integration_smoke.py -m slow
+PYTHONPATH=. python3 -m pytest tests/test_integration_smoke.py -m slow
 ```
 
 ## Notes
 
-- This root (`clean_grad_rl`) is the canonical implementation target.
-- Tracking is local-only (JSON/CSV/PNG).
-- Headline results should use 3 seeds (`0,1,2`) via suite config.
-- `run_suite.py` now performs environment preflight checks and marks unavailable tasks as `skipped`.
+- `clean_grad_rl/` is the canonical framework root (see [`../AGENTS.md`](../AGENTS.md) for directory naming rules).
+- Tracking is local-only (JSON/CSV/PNG under git-ignored `outputs/`).
+- Headline comparisons should use 3 seeds (`0, 1, 2`) via `configs/suites/fast_5chain.yaml`.

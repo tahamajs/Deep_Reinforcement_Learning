@@ -402,20 +402,18 @@ class ReinforcementLearningAgent:
         self.epsilon = epsilon
         self.alpha = alpha
 
-        self.403| # ... existing code ...
-404| 
-405| # =============================================================================
-406| # HELPER FUNCTIONS AND UTILITIES
-407| # =============================================================================
-408| 
-409| 
-410| def set_seed(seed: int = 42):
-411|     """Set random seeds for reproducibility"""
-412|     torch.manual_seed(seed)
-413|     np.random.seed(seed)
-414|     random.seed(seed)
-415|     if torch.cuda.is_available():
-416|         torch.cuda.manual_seed(seed)
-417|         torch.cuda.manual_seed_all(seed)
-418| 
-419|
+
+# =============================================================================
+# HELPER FUNCTIONS AND UTILITIES
+# =============================================================================
+
+
+def set_seed(seed: int = 42):
+    """Set random seeds for reproducibility"""
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    random.seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed(seed)
+        torch.cuda.manual_seed_all(seed)
+

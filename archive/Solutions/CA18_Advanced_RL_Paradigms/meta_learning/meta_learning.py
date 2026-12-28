@@ -840,8 +840,10 @@ def create_meta_learning_visualizations(results: Dict):
     plt.axis('off')
     
     plt.tight_layout()
-    plt.savefig('/Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA18_Advanced_RL_Paradigms/visualizations/meta_learning_algorithms.png', 
-                dpi=300, bbox_inches='tight')
+    from pathlib import Path
+    out_path = Path(__file__).resolve().parent.parent / "visualizations" / "meta_learning_algorithms.png"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    plt.savefig(out_path, dpi=300, bbox_inches='tight')
     plt.show()
     
     print("Meta-learning visualization saved!")

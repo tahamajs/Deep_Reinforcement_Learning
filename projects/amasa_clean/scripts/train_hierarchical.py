@@ -49,7 +49,7 @@ def main(args):
         goal = agent.propose_goal(obs)
         goal_start_obs = obs.copy()
         ret = 0.0
-        for t in range(env.max_steps):
+        for t in range(env.unwrapped.max_steps):
             action = agent.act(obs, goal)
             next_obs, reward, terminated, truncated, _ = env.step(action)
             done = float(terminated or truncated)

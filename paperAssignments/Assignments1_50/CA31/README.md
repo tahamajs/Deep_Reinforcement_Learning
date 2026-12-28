@@ -87,12 +87,26 @@ short note in your README or paper.
 
 A compact report is included as `REPORT.md` (summary, methods, experiments,
 results and reproducibility information) and a full LaTeX source `report.tex`.
+The LaTeX report is comprehensive, including:
+- Detailed introduction to RL and A2C.
+- In-depth background on MDPs, key definitions, and notation.
+- Step-by-step derivation of A2C objectives with entropy and value losses.
+- Detailed pseudocode algorithm with explanations.
+- Architecture, implementation details, and key modules.
+- Experimental setups, ablation studies, and hyperparameter sensitivity.
+- Illustrative results with interpretations.
+- Hyperparameter table with sensitivity notes.
+- Reproducibility checklist.
+- Discussion, limitations, future work, ethical considerations, and glossary.
+It features a table of contents, list of figures/tables, and bibliography.
 
 ### Figures and illustrative results
 
 - Placeholder figures are provided in `results/figures/`:
-  - `a2c_learning_curve.svg` — illustrative A2C learning curve (replace with your run output).
-  - `bandit_rewards.svg` — illustrative bandit reward curve.
+  - `a2c_learning_curve.svg` — illustrative A2C learning curve (replace with your run output). This figure displays the episodic reward averaged per evaluation batch (smoothed). X axis: environment steps. Y axis: episode reward (higher is better). 
+  - `bandit_rewards.svg` — illustrative bandit reward curve showing cumulative or per-step reward under an eps-greedy policy; useful to verify the agent learns to pick the best arm.
+  - `a2c_loss_decomposition.svg` — placeholder showing policy and value loss trends over training; use this to inspect optimization stability and relative magnitudes.
+  - `a2c_entropy.svg` — placeholder showing policy entropy over training; used to monitor exploration decay or collapse.
 
 - To generate publication-quality figures from experiment CSVs, use the helper script:
 
@@ -100,7 +114,7 @@ results and reproducibility information) and a full LaTeX source `report.tex`.
 python scripts/plot_examples.py --rewards_csv results/ca31_rewards.csv --out_dir results/figures/
 ```
 
-This will produce PNGs suitable for inclusion in `report.tex`.
+This will produce PNGs suitable for inclusion in `report.tex`. After generating PNGs, run `make report` to rebuild `report.pdf` including the new figures.
 
 ### Build & CI (PDF report)
 
@@ -137,6 +151,7 @@ A2C run (I will create reproducible example runs and add their generated
 figures into `results/`), (b) add a bibliography file to the LaTeX report, or
 (c) set up a GitHub Action step to commit generated figures into a `gh-pages`
 branch for easy viewing. Tell me which option to proceed with.
+
 
 
 

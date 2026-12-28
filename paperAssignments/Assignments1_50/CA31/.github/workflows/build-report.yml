@@ -8,6 +8,9 @@ on:
 jobs:
   build-report:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: paperAssignments/Assignments1_50/CA31
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -27,4 +30,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: report
-          path: report.pdf
+          path: paperAssignments/Assignments1_50/CA31/report.pdf

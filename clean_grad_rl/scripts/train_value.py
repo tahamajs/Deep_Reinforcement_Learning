@@ -9,12 +9,12 @@ from stable_baselines3.common.callbacks import ProgressBarCallback
 from stable_baselines3.common.vec_env import VecFrameStack
 from sb3_contrib import QRDQN
 
-from grad_rl import make_atari_env, make_env, evaluate_sb3, set_seed
+from grad_rl.utils import make_atari_env, make_env, evaluate_sb3, set_seed
 
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Value-based chain: DQN/Double/Dueling")
-    parser.add_argument("--config", default="projects/grad_rl/configs/value_dqn.yaml")
+    parser.add_argument("--config", default="configs/value_dqn.yaml")
     parser.add_argument("--env", help="Gymnasium env id", default=None)
     parser.add_argument("--total-steps", type=int, default=None)
     parser.add_argument("--double", action="store_true", help="force Double DQN (on by default)")
@@ -67,7 +67,7 @@ def main():
 
     model.learn(total_timesteps=total_steps, callback=ProgressBarCallback())
 
-    out_dir = Path(cfg.get("save_path", "projects/grad_rl/outputs/value_dqn"))
+    out_dir = Path(cfg.get("save_path", "outputs/value_dqn"))
     out_dir.parent.mkdir(parents=True, exist_ok=True)
     model.save(str(out_dir))
 

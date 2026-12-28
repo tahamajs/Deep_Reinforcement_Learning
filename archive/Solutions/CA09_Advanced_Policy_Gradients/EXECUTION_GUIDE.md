@@ -15,7 +15,7 @@
 ### 1. فعال‌سازی Virtual Environment
 
 ```bash
-cd /Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA09_Advanced_Policy_Gradients
+cd archive/Solutions/CA09_Advanced_Policy_Gradients
 python3 -m venv venv
 source venv/bin/activate
 ```

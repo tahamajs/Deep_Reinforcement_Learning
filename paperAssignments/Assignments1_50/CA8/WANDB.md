@@ -7,7 +7,7 @@ Quick setup
 
 Enable in code
 
-- Open `paperAssignments/Assignments1-50/CA8/src/config.py` and set:
+- Open `paperAssignments/Assignments1_50/CA8/src/config.py` and set:
 
 ```python
 cfg.use_wandb = True
@@ -15,7 +15,7 @@ cfg.use_wandb = True
 
 Run
 
-- Start your training as usual: python paperAssignments/Assignments1-50/CA8/scripts/train.py
+- Start your training as usual: python paperAssignments/Assignments1_50/CA8/scripts/train.py
 - W&B run will initialize automatically if `wandb` is installed and `cfg.use_wandb` is True.
 
 Notes
@@ -25,9 +25,9 @@ Notes
 
 Sweeps
 
-- Example sweep config: `paperAssignments/Assignments1-50/CA8/wandb_sweep.yaml`
+- Example sweep config: `paperAssignments/Assignments1_50/CA8/wandb_sweep.yaml`
 - Start a sweep:
-  1. wandb sweep paperAssignments/Assignments1-50/CA8/wandb_sweep.yaml
+  1. wandb sweep paperAssignments/Assignments1_50/CA8/wandb_sweep.yaml
   2. wandb agent <SWEEP_ID>
 
 

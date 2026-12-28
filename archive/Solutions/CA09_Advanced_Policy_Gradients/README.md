@@ -2,6 +2,13 @@
 
 A comprehensive implementation and analysis of policy gradient methods in deep reinforcement learning, from basic REINFORCE to state-of-the-art algorithms like PPO.
 
+## Documentation Index
+
+- [README.md](README.md) — Project overview, module layout, setup instructions, API usage examples, and benchmarking guide.
+- [CA9.md](CA9.md) — Full Markdown version of `CA9.ipynb` with theory, derivations, and walkthroughs from REINFORCE to PPO.
+- [EXECUTION_GUIDE.md](EXECUTION_GUIDE.md) — Persian execution guide covering environment setup, full/quick/individual run scripts, outputs, and troubleshooting.
+- [SUMMARY.md](SUMMARY.md) — Persian project summary covering the five implemented algorithms, visualizations, structure, performance insights, and next steps.
+
 ## 📚 Overview
 
 This assignment covers the progression from basic policy gradients to advanced algorithms, including:
@@ -94,7 +101,7 @@ CA9/
 1. Clone the repository or navigate to the CA9 directory:
 
 ```bash
-cd CAs/Solutions/CA9
+cd archive/Solutions/CA09_Advanced_Policy_Gradients
 ```
 
 2. Install dependencies:

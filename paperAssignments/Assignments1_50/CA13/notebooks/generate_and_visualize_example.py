@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-\"\"\"Example script showing how to generate branches JSON from planner and call visualization scripts.
+"""Example script showing how to generate branches JSON from planner and call visualization scripts.
 
 This script:
  - constructs dummy RSSM/actor/value (or uses planner.simulate_branches if available)
@@ -9,7 +9,7 @@ This script:
 
 Run:
  python notebooks/generate_and_visualize_example.py --out_prefix ../pictures/fig_branch_example.png
-\"\"\"
+"""
 from __future__ import annotations
 import argparse
 import json
@@ -113,19 +113,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

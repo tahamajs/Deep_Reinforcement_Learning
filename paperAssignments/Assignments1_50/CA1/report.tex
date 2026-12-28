@@ -75,15 +75,15 @@ We anneal $\varepsilon$ from $\varepsilon_{\mathrm{start}}$ to $\varepsilon_{\ma
 \section{Implementation details}
 The repository includes:
 \begin{itemize}
-\item \texttt{paperAssignments/Assignments1-50/CA1/sinkhorn.py}: implementation of \texttt{AnnealedSinkhornLoss} (log-domain solver, implicit potentials, annealing).
-\item \texttt{paperAssignments/Assignments1-50/CA1/model.py}: \texttt{NatureCNN} and \texttt{ParticleQNetwork} producing per-action particle clouds (shape B$\times$A$\times$N$\times$d).
-\item \texttt{paperAssignments/Assignments1-50/CA1/train.py}: compact training loop building Bellman particle targets, computing AIS loss, optimizer steps, and checkpointing. Config in \texttt{config.yaml}.
+\item \texttt{paperAssignments/Assignments1_50/CA1/sinkhorn.py}: implementation of \texttt{AnnealedSinkhornLoss} (log-domain solver, implicit potentials, annealing).
+\item \texttt{paperAssignments/Assignments1_50/CA1/model.py}: \texttt{NatureCNN} and \texttt{ParticleQNetwork} producing per-action particle clouds (shape B$\times$A$\times$N$\times$d).
+\item \texttt{paperAssignments/Assignments1_50/CA1/train.py}: compact training loop building Bellman particle targets, computing AIS loss, optimizer steps, and checkpointing. Config in \texttt{config.yaml}.
 \end{itemize}
 
 \section{Results and Visualizations}
 We provide several figures illustrating training dynamics and particle geometry. Use the provided plotting utility \texttt{plot_metrics.py} to generate the figures from saved logs and particle arrays. Example command:
 \begin{verbatim}
-python paperAssignments/Assignments1-50/CA1/plot_metrics.py --log runs/ca1/logs.csv --particles runs/ca1/particles.npz --outdir runs/ca1/plots
+python paperAssignments/Assignments1_50/CA1/plot_metrics.py --log runs/ca1/logs.csv --particles runs/ca1/particles.npz --outdir runs/ca1/plots
 \end{verbatim}
 
 \begin{figure}[ht]

@@ -113,6 +113,7 @@ class DQNAnalysis:
         
         final_100 = scores[-100:] if len(scores) >= 100 else scores
         final_50 = scores[-50:] if len(scores) >= 50 else scores
+        final_epsilon = f"{self.agent.epsilon:.4f}" if hasattr(self.agent, 'epsilon') else 'N/A'
         
         metrics_text = f"""
 Training Metrics Summary:
@@ -133,7 +134,7 @@ Last 50 Episodes:
   Std: {np.std(final_50):.2f}
 
 Buffer Size: {len(self.agent.memory) if hasattr(self.agent, 'memory') else 'N/A'}
-Final Epsilon: {self.agent.epsilon:.4f} if hasattr(self.agent, 'epsilon') else 'N/A'}
+Final Epsilon: {final_epsilon}
 """
         
         axes[1,2].text(0.05, 0.95, metrics_text, transform=axes[1,2].transAxes,

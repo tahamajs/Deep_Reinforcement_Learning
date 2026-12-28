@@ -29,7 +29,7 @@ python -m pip install --upgrade pip
 2. Install dependencies:
 
 ```bash
-pip install -r paperAssignments/Assignments1-50/CA17/requirements.txt
+pip install -r paperAssignments/Assignments1_50/CA17/requirements.txt
 ```
 
 3. Run training (from repo root):
@@ -41,17 +41,22 @@ python -m paperAssignments.Assignments1_50.CA17.src.train
 4. Run tests:
 
 ```bash
-python -m pytest paperAssignments/Assignments1-50/CA17/tests
+python -m pytest paperAssignments/Assignments1_50/CA17/tests
 ```
 
-5. Quick notebook: open `paperAssignments/Assignments1-50/CA17/notebooks/CA17_experiment_template.ipynb` and reduce `total_timesteps` for quick experiments.
+5. Quick notebook: open `paperAssignments/Assignments1_50/CA17/notebooks/CA17_experiment_template.ipynb` and reduce `total_timesteps` for quick experiments.
 
 
 
 
 ## References
 
-- [Placeholder for papers/resources]
+- Williams, R. J. (1992). Simple statistical gradient-following algorithms for connectionist reinforcement learning.
+- Sutton, R., & Barto, A. (2018). Reinforcement Learning: An Introduction.
+- Schulman, J., et al. (2015). High-dimensional continuous control using generalized advantage estimation.
+- Schulman, J., et al. (2017). Proximal policy optimization algorithms.
+
+For full citations used in the LaTeX report see `REPORT.bib`.
 
 ## Notes
 
@@ -69,7 +74,8 @@ I added a minimal, import-safe implementation to help get started:
 - `src/train.py` — example training loop guarded by `if __name__ == "__main__":`.
 - `tests/test_imports.py` — smoke test for import and forward pass.
 
-Run `python -m pytest paperAssignments/Assignments1-50/CA17/tests` to run the smoke test (ensure the repo root is on PYTHONPATH).
+Run `python -m pytest paperAssignments/Assignments1_50/CA17/tests` to run the smoke test (ensure the repo root is on PYTHONPATH).
+
 
 
 

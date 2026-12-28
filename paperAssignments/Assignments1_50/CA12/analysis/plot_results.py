@@ -86,7 +86,7 @@ def main(argv=None):
     p.add_argument(
         "--out_dir",
         type=Path,
-        default=Path("paperAssignments/Assignments1-50/CA12/pictures"),
+        default=Path("paperAssignments/Assignments1_50/CA12/pictures"),
     )
     p.add_argument(
         "--loss_csv", type=Path, default=None, help="Optional training loss CSV"

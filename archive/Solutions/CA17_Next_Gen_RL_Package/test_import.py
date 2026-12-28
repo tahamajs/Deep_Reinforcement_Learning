@@ -1,7 +1,7 @@
 import sys
 import os
 
-sys.path.insert(0, "/Users/tahamajs/Documents/uni/DRL/CAs/Solutions/CA17")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 try:
     from models.world_models import RSSMCore

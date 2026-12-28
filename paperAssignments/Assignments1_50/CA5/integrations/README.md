@@ -13,7 +13,7 @@ Usage:
 
 1. Run the example:
    ```bash
-   python paperAssignments/Assignments1-50/CA5/scripts/lightzero_run.py --sims 100 --horizon 8
+   python paperAssignments/Assignments1_50/CA5/scripts/lightzero_run.py --sims 100 --horizon 8
    ```
 2. Replace `SmallDiscreteModel` with your learned model, or wrap CrossHQ actor/critic with
    the `CrossHQMCTSAdapter` to produce priors and values from the CrossHQ modules.

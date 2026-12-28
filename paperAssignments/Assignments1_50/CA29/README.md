@@ -341,7 +341,7 @@ plt.show()
 
 ### CI & Smoke Tests ⚙️
 
-- A lightweight GitHub Actions workflow is included at `.github/workflows/ci.yml` to run fast unit tests on pushes and pull requests. The CI installs the minimal dependencies and runs `pytest` in `paperAssignments/Assignments1-50/CA29`.
+- A lightweight GitHub Actions workflow is included at `.github/workflows/ci.yml` to run fast unit tests on pushes and pull requests. The CI installs the minimal dependencies and runs `pytest` in `paperAssignments/Assignments1_50/CA29`.
 - A slower/longer smoke test `tests/test_smoke.py` exists but is **skipped by default** (disabled unless `RUN_SMOKE=1`). Run locally with:
 
 ```bash

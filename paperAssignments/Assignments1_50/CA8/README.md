@@ -250,8 +250,8 @@ class MaxSinkAgent:
 
 - Run unit tests with pytest:
 
-  python -m pip install -r paperAssignments/Assignments1-50/CA8/test-requirements.txt
-  pytest paperAssignments/Assignments1-50/CA8/tests
+  python -m pip install -r paperAssignments/Assignments1_50/CA8/test-requirements.txt
+  pytest paperAssignments/Assignments1_50/CA8/tests
 
 - Tests included:
   - `test_imports.py`: basic import and fallback checks (geomloss fallback) 

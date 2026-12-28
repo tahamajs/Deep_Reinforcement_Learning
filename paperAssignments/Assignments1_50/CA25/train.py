@@ -1,7 +1,7 @@
 """Lightweight training script for CA25 example.
 
 Run from the repo root::
-    python -m paperAssignments.Assignments1-50.CA25.train --config configs/example.yaml
+    python -m paperAssignments.Assignments1_50.CA25.train --config configs/example.yaml
 
 The script is intentionally small and import-safe: nothing runs at import time.
 """

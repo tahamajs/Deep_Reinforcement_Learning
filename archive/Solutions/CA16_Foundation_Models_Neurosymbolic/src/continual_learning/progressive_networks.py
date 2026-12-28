@@ -367,21 +367,21 @@ class ProgressiveNetworkTrainer:
         """Train a specific column."""
         if column_id >= len(self.network.columns):
             raise ValueError(f"Column {column_id} does not exist")
-                
-                # Forward pass
+
+        # Forward pass
         action_logits = self.network.forward(states, column_id=column_id)
         action_probs = F.softmax(action_logits, dim=-1)
         log_probs = torch.log(action_probs.gather(1, actions.unsqueeze(1)))
-                
-                # Compute loss
+
+        # Compute loss
         loss = -(log_probs.squeeze() * rewards).mean()
-                
-                # Backward pass
+
+        # Backward pass
         optimizer = self.optimizers[column_id]
-                optimizer.zero_grad()
-                loss.backward()
+        optimizer.zero_grad()
+        loss.backward()
         torch.nn.utils.clip_grad_norm_(self.network.columns[column_id].parameters(), max_norm=1.0)
-                optimizer.step()
+        optimizer.step()
 
         # Record training history
         if column_id not in self.training_history["column_losses"]:

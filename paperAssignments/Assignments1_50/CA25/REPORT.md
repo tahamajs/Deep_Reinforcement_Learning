@@ -52,6 +52,46 @@ y = W^{(L)} h^{(L-1)} + b^{(L)}
 - Include plots (for example, `outputs/<run>/pictures/loss.png`).
 - Report final metrics and short tables if appropriate.
 
+### Metrics and formulas to report
+- RMSE (root mean squared error) for regression:
+
+```tex
+\mathrm{RMSE} = \sqrt{\frac{1}{N} \sum_{i=1}^N (y_i - \hat{y}_i)^2}
+```
+
+- R-squared (coefficient of determination):
+
+```tex
+R^2 = 1 - \frac{\sum_{i} (y_i - \hat{y}_i)^2}{\sum_{i} (y_i - \bar{y})^2}
+```
+
+- Accuracy for classification:
+
+```tex
+\mathrm{Accuracy} = \frac{1}{N} \sum_{i=1}^N \mathbf{1}[\hat{y}_i = y_i]
+```
+
+- Precision / Recall (per-class):
+
+```tex
+\mathrm{Precision}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FP}_c}, \quad \mathrm{Recall}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FN}_c}
+```
+
+### Metrics file (JSON schema)
+It is useful to save a `metrics.json` file in the output folder with keys for the metrics per run. Example contents:
+
+```json
+{
+  "val_mse": 0.082,
+  "val_rmse": 0.286,
+  "test_mse": 0.089,
+  "test_rmse": 0.298,
+  "accuracy": 0.91
+}
+```
+
+We provide a small utility script to compute metrics from predictions and targets and save this `metrics.json` and a confusion matrix image (for classification). See `scripts/compute_metrics.py`.
+
 ### Figures
 Include the following figures (place files in `outputs/<run>/pictures/`):
 
@@ -78,7 +118,7 @@ LaTeX snippet to include a figure in `rep.tex` or your report:
 - Command used to run experiments (include config path):
 
 ```bash
-python -m paperAssignments.Assignments1-50.CA25.train --config configs/example.yaml
+python -m paperAssignments.Assignments1_50.CA25.train --config configs/example.yaml
 ```
 
 - Files saved by default: `used_config.yaml`, `model.pt`, and `pictures/loss.png` under the `save_dir`.

@@ -11,3 +11,7 @@ lint:
 format:
 	python -m pip install --upgrade black || true
 	black src tests
+
+paper:
+	@echo "Building LaTeX paper (requires pdflatex or latexmk)"
+	@which latexmk > /dev/null 2>&1 && latexmk -pdf -silent paper.tex || (pdflatex paper.tex && bibtex paper.aux && pdflatex paper.tex && pdflatex paper.tex)

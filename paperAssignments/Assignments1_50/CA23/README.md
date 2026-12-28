@@ -74,8 +74,10 @@ saves plots to `pictures/` by default.
 ## Report / Paper
 
 A human-readable report and suggested experimental plan are included in
-`REPORT.md`. This file outlines the hypothesis, method, evaluation metrics,
-and suggested plots and tables suitable for a short course-style paper.
+`REPORT.md` and a longer LaTeX write-up is available as `REPORT.tex` (suitable
+for conversion to PDF for submission). These files outline the hypothesis,
+method, evaluation metrics, and suggested plots and tables suitable for a
+short course-style paper or project report.
 
 ---
 
@@ -99,6 +101,7 @@ maintainers appropriately.
 If anything is missing for your intended experiments (extra metrics, data
 loaders, or plotting utilities), open an issue or create a PR describing the
 desired additions.
+
 
 
 
