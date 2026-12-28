@@ -1,5 +1,12 @@
 # CA10: Model-Based Reinforcement Learning and Planning Methods
 
+## Documentation Index
+
+- [README.md](README.md) — Lecture-notes guide covering MDP theory, tabular/neural models, classical planning, Dyna-Q, MCTS, MPC, and code map.
+- [SETUP_GUIDE.md](SETUP_GUIDE.md) — Quick-start installation, test commands (`quick_test.py`, `test_ca10.py`), individual component runs, expected results, and troubleshooting.
+- [COMPLETION_SUMMARY.md](COMPLETION_SUMMARY.md) — Summary of completed modules, ready-to-run components, expected insights, and future extension ideas.
+- [FINAL_STATUS.md](FINAL_STATUS.md) — Final completion checklist, technical specifications, verification summary, and quick-reference run overview.
+
 ## 🎓 Lecture Notes: Comprehensive Overview of Model-Based Reinforcement Learning
 
 This document provides an exhaustive, "lecture notes" style guide to Model-Based Reinforcement Learning (MBRL) and Planning Methods, serving as a comprehensive resource for understanding, implementing, and analyzing these algorithms. It details the theoretical foundations, mathematical derivations, and practical implementation aspects of classical planning, Dyna-Q, Monte Carlo Tree Search (MCTS), and Model Predictive Control (MPC).

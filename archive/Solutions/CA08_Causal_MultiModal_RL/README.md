@@ -4,6 +4,12 @@
 
 This assignment explores advanced topics in deep reinforcement learning, focusing on **causal discovery**, **causal reasoning**, and **multi-modal environments**. The project combines causal inference techniques with multi-modal perception to create more robust and interpretable RL agents.
 
+## Documentation Index
+
+- [README.md](README.md) — Core overview of causal discovery, causal RL agents, multi-modal environments, usage examples, and troubleshooting.
+- [README_ADVANCED.md](README_ADVANCED.md) — Deep dive into advanced components (NOTEARS, CAM, DAG-GNN, multi-modal fusion, counterfactual reasoning, and meta/transfer learning).
+- [README_EXECUTION.md](README_EXECUTION.md) — Execution guide covering `run.sh`, `main.py`, individual experiments, prerequisites, generated outputs, and troubleshooting.
+
 ## Key Concepts
 
 ### Causal Discovery

@@ -1,19 +1,45 @@
 # projects/ – Standalone DRL Projects
 
-Applied standalone DRL projects live under this directory, while the canonical graduate DRL framework (`clean_grad_rl/`) lives at the repository root. Each project has its own `requirements.txt` and `README.md`.
+Applied standalone DRL projects live under this directory, while the canonical graduate DRL framework ([`../clean_grad_rl/`](../clean_grad_rl/)) lives at the repository root. Each project keeps its own `README.md`, `requirements.txt`, configs, and test suite for isolated environments.
 
-## amasa_clean/
-Applied RL project (AMASA-Complex v2: safe RL for autonomous suturing). See `projects/amasa_clean/README.md` for dataset/setup details. Install from the repository root via:
+## Overview
+
+| Project | Path | Focus | Requirements | Reports |
+|---|---|---|---|---|
+| **AMASA-Complex v2** | [`amasa_clean/`](amasa_clean/) | CPU-first safe, offline, and hierarchical RL for autonomous suturing (CQL, IQL, SAC-Lag, PPO-Lag + hybrid safety stack) | [`amasa_clean/requirements.txt`](amasa_clean/requirements.txt) | [`report.pdf`](amasa_clean/report.pdf), [`report_fa.pdf`](amasa_clean/report_fa.pdf) |
+| **Graduate DRL Framework** | [`../clean_grad_rl/`](../clean_grad_rl/) | Canonical 5-chain research DRL framework (`value`, `policy`, `actor_critic`, `model_based`, `marl`) with suite runner and LaTeX tables | [`../clean_grad_rl/requirements.txt`](../clean_grad_rl/requirements.txt) | [`university_project.pdf`](../clean_grad_rl/university_project.pdf), [`report_fa.pdf`](../clean_grad_rl/report_fa.pdf) |
+
+## Setup & Tests
+
+Run all commands from the **repository root** using `python3`.
+
+### AMASA-Complex v2 (`projects/amasa_clean/`)
+
 ```bash
-pip install -r projects/amasa_clean/requirements.txt
-```
-Run scripts as modules from the repository root (e.g., `python3 -m projects.amasa_clean.scripts.run_experiment --mode report_bundle`).
+python3 -m venv .venv-amasa && source .venv-amasa/bin/activate
+python3 -m pip install -r projects/amasa_clean/requirements.txt
 
-## ../clean_grad_rl/ (repository root)
-Canonical graduate-level DRL framework (5 paper chains: value, policy, actor-critic, model-based, MARL). See `clean_grad_rl/README.md` and install via:
+# Run unit & CLI smoke tests
+python3 -m pytest projects/amasa_clean/tests
+
+# Run unified experiment runner (e.g., report bundle or benchmark)
+python3 -m projects.amasa_clean.scripts.run_experiment --mode report_bundle
+```
+
+See [`amasa_clean/README.md`](amasa_clean/README.md) for configs, safety thresholds, committed smoke results, and legacy CLI scripts.
+
+### Graduate DRL Framework (`clean_grad_rl/`)
+
 ```bash
-pip install -r clean_grad_rl/requirements.txt
-```
-Use `clean_grad_rl/` for experiments, suite runs, plots, and LaTeX report generation.
+python3 -m venv .venv-grad-rl && source .venv-grad-rl/bin/activate
+python3 -m pip install -r clean_grad_rl/requirements.txt
 
-Add new projects under this directory with their own `README.md` and `requirements.txt` to keep isolation between environments.
+# Run fast unit tests
+PYTHONPATH=clean_grad_rl python3 -m pytest -c clean_grad_rl/pytest.ini clean_grad_rl/tests -k "not slow"
+```
+
+See [`../clean_grad_rl/README.md`](../clean_grad_rl/README.md) for single runs, 5-chain suite execution, plot/table generation, and LaTeX compilation.
+
+## Adding New Projects
+
+Place new standalone projects under `projects/<project_name>/` with their own `README.md`, `requirements.txt`, and `tests/`. Do not create duplicate or versioned twin directories (see [`../AGENTS.md`](../AGENTS.md)).

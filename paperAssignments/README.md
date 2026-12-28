@@ -1,16 +1,71 @@
-# paperAssignments – Navigator (Updated: Feb 12, 2026)
+# paperAssignments/ — Paper-Driven Assignments & Research Roadmap
 
-Use this guide to locate and run the paper-driven assignments.
+This directory hosts the paper-driven coding assignments (`Assignments1_50/CA1`–`CA31`), the companion prompt specifications (`prompts/`), and the 2025–2026 Strategic Research Roadmap below.
 
-## Directory map
-- `Assignments1_50/` – Primary tree of CA-style paper assignments (`CA1` through `CA31`). Each subfolder has its own README and `requirements.txt`.
-- `prompts/` – Markdown prompts for the assignments.
+> **Note:** The conceptual 50-assignment roadmap and legacy curriculum appendix below serve as design blueprints; the implemented folders `CA1`–`CA31` in [`Assignments1_50/`](Assignments1_50/) may differ in numbering or scope from roadmap entries of the same index.
 
-## How to run a paper assignment
-1. Choose the assignment folder (e.g., `Assignments1_50/CA28`).
-2. Create a fresh environment and install its `requirements.txt`.
-3. Open the provided notebook or script and follow the README inside that folder.
-4. Save checkpoints/plots locally; avoid committing large artifacts.
+## Directory Map
+
+| Path | Role | Contents |
+| --- | --- | --- |
+| [`Assignments1_50/`](Assignments1_50/) | Primary assignment tree (`CA1`–`CA31`) | 31 self-contained assignment folders (each has a `README.md`; most include `requirements.txt`, `notebooks/`, `tests/`, and reports) |
+| [`prompts/`](prompts/) | Prompt & curriculum specification docs | 4 long-form Markdown roadmap/prompt files (see [Prompts Index](#prompts-index)) |
+
+## How to Run an Assignment
+
+1. Pick a folder from the index below (for example, [`Assignments1_50/CA28/`](Assignments1_50/CA28/)).
+2. Create a fresh virtual environment (`python3 -m venv .venv && source .venv/bin/activate`).
+3. Install `requirements.txt` if present (or `environment.yml` / folder README instructions).
+4. Follow the assignment's `README.md` to run scripts, tests, or notebooks (keep checkpoints/plots local and untracked).
+
+## Assignments Index (`CA1`–`CA31`)
+
+All links verified against disk (`reqs` = `requirements.txt`, `nb` = non-empty `notebooks/`, `tests` = non-empty `tests/`, `report` = `report*`/`REPORT*` file present).
+
+| ID | Folder & README | Topic / Summary | reqs | nb | tests | report |
+| --- | --- | --- | :---: | :---: | :---: | :---: |
+| CA1 | [`CA1/`](Assignments1_50/CA1/) · [README](Assignments1_50/CA1/README.md) | Sinkhorn Distributional RL (Geometric Foundations & Annealed Implicit Sinkhorn) | ✓ | ✓ | ✓ | ✓ |
+| CA2 | [`CA2/`](Assignments1_50/CA2/) · [README](Assignments1_50/CA2/README.md) | CrossQ with Sophia Optimization (High-UTD Continuous Control) | — | ✓ | ✓ | ✓ |
+| CA3 | [`CA3/`](Assignments1_50/CA3/) · [README](Assignments1_50/CA3/README.md) | Sinkhorn-Regularized Vectorized IQN (Multi-Objective RL) | — | ✓ | ✓ | ✓ |
+| CA4 | [`CA4/`](Assignments1_50/CA4/) · [README](Assignments1_50/CA4/README.md) | Distributional State-Corrected Action Suppression (Dist-SCAS, Offline RL) | ✓ | ✓ | ✓ | ✓ |
+| CA5 | [`CA5/`](Assignments1_50/CA5/) · [README](Assignments1_50/CA5/README.md) | CrossHQ (Batch Normalization & Hierarchical Abstraction) | ✓ | ✓ | ✓ | — |
+| CA6 | [`CA6/`](Assignments1_50/CA6/) · [README](Assignments1_50/CA6/README.md) | Adaptive Discount Factors in PPO (Variance-Controlled Advantage) | — | — | ✓ | — |
+| CA7 | [`CA7/`](Assignments1_50/CA7/) · [README](Assignments1_50/CA7/README.md) | Soft Actor-Critic (SAC) Continuous Control Implementation | — | ✓ | ✓ | ✓ |
+| CA8 | [`CA8/`](Assignments1_50/CA8/) · [README](Assignments1_50/CA8/README.md) | MaxSink ("To the Max" Reward Transformation + Sinkhorn Distributional RL) | ✓ | ✓ | ✓ | ✓ |
+| CA9 | [`CA9/`](Assignments1_50/CA9/) · [README](Assignments1_50/CA9/README.md) | Adaptive Uncertainty-Regularized Doubly Mild Generalization (Offline→Online RL) | ✓ | ✓ | ✓ | ✓ |
+| CA10 | [`CA10/`](Assignments1_50/CA10/) · [README](Assignments1_50/CA10/README.md) | Multi-Agent EfficientZero V2 with LightZero Integration (MA-EZV2) | ✓ | ✓ | ✓ | ✓ |
+| CA11 | [`CA11/`](Assignments1_50/CA11/) · [README](Assignments1_50/CA11/README.md) | Transformer-Based World Models with State-Space Duality (TWM-SSD) | — | ✓ | ✓ | ✓ |
+| CA12 | [`CA12/`](Assignments1_50/CA12/) · [README](Assignments1_50/CA12/README.md) | Retrieval-Augmented Uncertainty-Aware OBAC (RA-U-OBAC) | ✓ | — | ✓ | ✓ |
+| CA13 | [`CA13/`](Assignments1_50/CA13/) · [README](Assignments1_50/CA13/README.md) | SimGolf Online Planning with Latent World Models (DreamerV3) | — | ✓ | ✓ | ✓ |
+| CA14 | [`CA14/`](Assignments1_50/CA14/) · [README](Assignments1_50/CA14/README.md) | Model-Based Meta-RL (MAMBA) with Cross-Embodiment Morphology Inference | ✓ | — | ✓ | ✓ |
+| CA15 | [`CA15/`](Assignments1_50/CA15/) · [README](Assignments1_50/CA15/README.md) | Minimal Policy-Gradient Pipeline (MLP Policy & Value Scaffold) | — | ✓ | ✓ | ✓ |
+| CA16 | [`CA16/`](Assignments1_50/CA16/) · [README](Assignments1_50/CA16/README.md) | Discrete-Action RL Policy & Value Module (PyTorch Reference) | — | — | ✓ | ✓ |
+| CA17 | [`CA17/`](Assignments1_50/CA17/) · [README](Assignments1_50/CA17/README.md) | Simple Policy Gradient Baseline (CartPole-v1 Scaffold) | ✓ | ✓ | ✓ | ✓ |
+| CA18 | [`CA18/`](Assignments1_50/CA18/) · [README](Assignments1_50/CA18/README.md) | Curriculum Assignment Scaffold & Lecture-Style Research Brief | ✓ | ✓ | ✓ | ✓ |
+| CA19 | [`CA19/`](Assignments1_50/CA19/) · [README](Assignments1_50/CA19/README.md) | Actor–Critic with Value-Ensemble Uncertainty Bonus | — | ✓ | ✓ | ✓ |
+| CA20 | [`CA20/`](Assignments1_50/CA20/) · [README](Assignments1_50/CA20/README.md) | Constrained RL via Lagrangian Relaxation | ✓ | ✓ | ✓ | ✓ |
+| CA21 | [`CA21/`](Assignments1_50/CA21/) · [README](Assignments1_50/CA21/README.md) | Modular Policy Optimization Framework (Research Template) | — | ✓ | ✓ | ✓ |
+| CA22 | [`CA22/`](Assignments1_50/CA22/) · [README](Assignments1_50/CA22/README.md) | Reproducible Research Scaffold & Synthetic Debug Dataset | ✓ | ✓ | ✓ | ✓ |
+| CA23 | [`CA23/`](Assignments1_50/CA23/) · [README](Assignments1_50/CA23/README.md) | Policy-Gradient Research Scaffold (Configs & Evaluation Protocol) | ✓ | ✓ | ✓ | ✓ |
+| CA24 | [`CA24/`](Assignments1_50/CA24/) · [README](Assignments1_50/CA24/README.md) | Reproducible Theory-to-Code Experiment Template | ✓ | ✓ | ✓ | ✓ |
+| CA25 | [`CA25/`](Assignments1_50/CA25/) · [README](Assignments1_50/CA25/README.md) | Synthetic MLP Experiment Scaffold & Report Template | ✓ | ✓ | ✓ | ✓ |
+| CA26 | [`CA26/`](Assignments1_50/CA26/) · [README](Assignments1_50/CA26/README.md) | Synthetic Regression Benchmark (MSE & Huber Losses) | ✓ | ✓ | ✓ | ✓ |
+| CA27 | [`CA27/`](Assignments1_50/CA27/) · [README](Assignments1_50/CA27/README.md) | Meta-Learning Baselines (MAML & RL²) | ✓ | ✓ | ✓ | ✓ |
+| CA28 | [`CA28/`](Assignments1_50/CA28/) · [README](Assignments1_50/CA28/README.md) | Deep Q-Network (DQN) on CartPole | ✓ | ✓ | ✓ | ✓ |
+| CA29 | [`CA29/`](Assignments1_50/CA29/) · [README](Assignments1_50/CA29/README.md) | Soft Actor-Critic (SAC) for Continuous Control (Long-Form) | — | ✓ | ✓ | ✓ |
+| CA30 | [`CA30/`](Assignments1_50/CA30/) · [README](Assignments1_50/CA30/README.md) | Config-Driven Learning Experiment Scaffold | ✓ | ✓ | ✓ | ✓ |
+| CA31 | [`CA31/`](Assignments1_50/CA31/) · [README](Assignments1_50/CA31/README.md) | Advantage Actor-Critic (A2C) Implementation (PyTorch + Bandit Example) | ✓ | ✓ | ✓ | ✓ |
+
+## Prompts Index
+
+Companion prompt and roadmap specifications under [`prompts/`](prompts/):
+
+| File | Description |
+| --- | --- |
+| [`50_with_bothe.md`](prompts/50_with_bothe.md) | Strategic Research Roadmap (2025–2026): balanced theory + code specification |
+| [`50_with_code_prefered.md`](prompts/50_with_code_prefered.md) | Strategic Research Roadmap (2025–2026): code-focused specification |
+| [`50_with_formulas_prefered.md`](prompts/50_with_formulas_prefered.md) | Advanced RL Foundations-to-Frontier PhD curriculum: formula-focused specification |
+| [`gpt_5.1_version.md`](prompts/gpt_5.1_version.md) | Strategic Research Roadmap (2025–2026): concise executive protocol |
 
 ---
 ## Strategic Research Roadmap 2025-2026 – Advanced Architectures & Algorithmic Frontiers in Reinforcement Learning
@@ -234,15 +289,15 @@ We are pivoting from scalar-return, stationary-MDP RL toward agents with distrib
 
 ## Table 1: Vertical Summary
 
-Vertical | Key Focus | Primary Technologies | Target Outcome
---- | --- | --- | ---
-I | Distributional Control | Sinkhorn, RS-SAC, IQN | Risk-sensitive, robust agents
-II | Sample Efficiency | CrossQ, PTGM, SERL, TD-MPC2 | Learn in <100k steps
-III | Offline-to-Online | DMG, FE-DORA, SCAS | Zero-shot Sim2Real transfer
-IV | Plasticity | Adaptive RR, Parseval, Reset | Continual learning >1B frames
-V | Transformers | Vitamin, VAR, In-Context RL | Algorithm distillation
-VI | Alignment | Beta-DPO, CORY, DPO-ST | Stable, human-aligned LLMs
-VII | World Models | Graph Diffusion, Posterior Sampling | Causal reasoning & planning
+| Vertical | Key Focus | Primary Technologies | Target Outcome |
+| --- | --- | --- | --- |
+| I | Distributional Control | Sinkhorn, RS-SAC, IQN | Risk-sensitive, robust agents |
+| II | Sample Efficiency | CrossQ, PTGM, SERL, TD-MPC2 | Learn in <100k steps |
+| III | Offline-to-Online | DMG, FE-DORA, SCAS | Zero-shot Sim2Real transfer |
+| IV | Plasticity | Adaptive RR, Parseval, Reset | Continual learning >1B frames |
+| V | Transformers | Vitamin, VAR, In-Context RL | Algorithm distillation |
+| VI | Alignment | Beta-DPO, CORY, DPO-ST | Stable, human-aligned LLMs |
+| VII | World Models | Graph Diffusion, Posterior Sampling | Causal reasoning & planning |
 
 ---
 
