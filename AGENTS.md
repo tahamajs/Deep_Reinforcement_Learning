@@ -1,6 +1,6 @@
 # AGENTS.md — Repository Rules & Engineering Standards
 
-This file is the canonical rulebook for all AI agents and human contributors working in **`Deep_Reinforcement_Learning_SUT`**. Follow every rule strictly. When adding, refactoring, or cleaning files, run the verification checklist in **Section 9** before finishing.
+This file is the canonical rulebook for all AI agents and human contributors working in **`Deep_Reinforcement_Learning`**. Follow every rule strictly. When adding, refactoring, or cleaning files, run the verification checklist in **Section 9** before finishing.
 
 ---
 
