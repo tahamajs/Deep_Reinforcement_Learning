@@ -413,8 +413,6 @@ class MemoryOptimizedReplayBuffer(object):
 
         return ret
 
-        env
-
     def store_effect(self, idx, action, reward, done):
         """Store effects of action taken after obeserving frame stored
         at index idx. The reason `store_frame` and `store_effect` is broken
