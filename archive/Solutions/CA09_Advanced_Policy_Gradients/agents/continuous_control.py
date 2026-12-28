@@ -371,7 +371,7 @@ class ContinuousControlAnalyzer:
         
         # Get action bounds
         if hasattr(env.action_space, 'high'):
-        action_bound = float(env.action_space.high[0])
+            action_bound = float(env.action_space.high[0])
         else:
             action_bound = 1.0
         
@@ -390,8 +390,8 @@ class ContinuousControlAnalyzer:
         for name, agent in agents.items():
             print(f"\nTraining {name}...")
 
-        for episode in range(num_episodes):
-            reward, steps = agent.train_episode(env)
+            for episode in range(num_episodes):
+                reward, steps = agent.train_episode(env)
 
                 if (episode + 1) % 50 == 0:
                     avg_reward = np.mean(agent.episode_rewards[-20:])
@@ -453,8 +453,8 @@ class ContinuousControlAnalyzer:
         ax.set_title('Final Performance Comparison')
         ax.set_xticks(x)
         ax.set_xticklabels(method_names)
-                ax.legend()
-            ax.grid(True, alpha=0.3)
+        ax.legend()
+        ax.grid(True, alpha=0.3)
 
         # Policy losses
         ax = axes[1, 0]
@@ -474,8 +474,8 @@ class ContinuousControlAnalyzer:
         ax.set_title('Policy/Actor Loss Evolution')
         ax.set_xlabel('Update Step')
         ax.set_ylabel('Loss')
-                ax.legend()
-            ax.grid(True, alpha=0.3)
+        ax.legend()
+        ax.grid(True, alpha=0.3)
 
         # Summary text
         ax = axes[1, 1]

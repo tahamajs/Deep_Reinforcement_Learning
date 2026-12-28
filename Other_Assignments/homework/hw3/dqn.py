@@ -148,6 +148,8 @@ class QLearner(object):
     return self.stopping_criterion is not None and self.stopping_criterion(self.env, self.t)
 
   def step_env(self):
+    pass
+
   def update_model(self):
     if (self.t > self.learning_starts and \
         self.t % self.learning_freq == 0 and \

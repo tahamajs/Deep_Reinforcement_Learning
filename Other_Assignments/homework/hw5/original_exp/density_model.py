@@ -135,13 +135,14 @@ class RBF(Density_Model):
         else:
             B, replay_dim = self.means.shape
             assert states.ndim == self.means.ndim and ob_dim == replay_dim
-            deltas = raise NotImplementedError
+            raise NotImplementedError
+            deltas = None
             assert deltas.shape == (b, B, ob_dim)
-            euc_dists = raise NotImplementedError
+            euc_dists = None
             assert euc_dists.shape == (b, B)
-            gaussians = raise NotImplementedError
+            gaussians = None
             assert gaussians.shape == (b, B)
-            densities = raise NotImplementedError
+            densities = None
             assert densities.shape == (b,)
 
             return densities
@@ -219,8 +220,9 @@ class Exemplar(Density_Model):
 
             Hint: use build_mlp
         """
-        z_mean = raise NotImplementedError
-        z_logstd = raise NotImplementedError
+        raise NotImplementedError
+        z_mean = None
+        z_logstd = None
         return tfp.distributions.MultivariateNormalDiag(loc=z_mean, scale_diag=tf.exp(z_logstd))
 
     def make_prior(self, z_size):
@@ -235,8 +237,9 @@ class Exemplar(Density_Model):
                 prior_mean and prior_logstd are for a standard normal distribution
                     both have dimension z_size
         """
-        prior_mean = raise NotImplementedError
-        prior_logstd = raise NotImplementedError
+        raise NotImplementedError
+        prior_mean = None
+        prior_logstd = None
         return tfp.distributions.MultivariateNormalDiag(loc=prior_mean, scale_diag=tf.exp(prior_logstd))
 
     def make_discriminator(self, z, output_size, scope, n_layers, hid_size):
@@ -258,7 +261,8 @@ class Exemplar(Density_Model):
 
             Hint: use build_mlp
         """
-        logit = raise NotImplementedError
+        raise NotImplementedError
+        logit = None
         return tfp.distributions.Bernoulli(logit)
 
     def forward_pass(self, state1, state2):
@@ -290,9 +294,10 @@ class Exemplar(Density_Model):
         encoder1 = make_encoder1(state1, self.hid_dim/2, 'z1', n_layers=2, hid_size=self.hid_dim)
         encoder2 = make_encoder2(state2, self.hid_dim/2, 'z2', n_layers=2, hid_size=self.hid_dim)
         prior = self.make_prior(self.hid_dim/2)
-        z1 = raise NotImplementedError
-        z2 = raise NotImplementedError
-        z = raise NotImplementedError
+        raise NotImplementedError
+        z1 = None
+        z2 = None
+        z = None
         discriminator = make_discriminator(z, 1, 'discriminator', n_layers=2, hid_size=self.hid_dim)
         return encoder1, encoder2, prior, discriminator
 
@@ -354,8 +359,9 @@ class Exemplar(Density_Model):
                     compute the probability density of x from the discriminator
                     likelihood (see homework doc)
         """
-        likelihood = raise NotImplementedError
+        raise NotImplementedError
+        likelihood = None
 
         likelihood = np.clip(np.squeeze(likelihood), 1e-5, 1-1e-5)
-        prob = raise NotImplementedError
+        prob = None
         return prob

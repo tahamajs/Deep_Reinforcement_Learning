@@ -23,7 +23,7 @@ In these first few cells, you will implement some compoments that will be used f
 """
 
 from collections import OrderedDict
-import gymnasium as gymnasium as gym
+import gymnasium as gym
 import keras
 from keras.models import Sequential
 from keras.layers import Dense

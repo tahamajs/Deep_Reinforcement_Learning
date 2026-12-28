@@ -1,11 +1,11 @@
-\"\"\"Demo script: wire PUCT MCTS to a toy discrete environment.
+"""Demo script: wire PUCT MCTS to a toy discrete environment.
 
 This script is notebook-friendly: it can be imported into a notebook or run as a script.
 It demonstrates:
  - a tiny deterministic toy environment (1D position, actions: -1, 0, +1)
  - a model exposing `policy(state)` and `value(state)` used by PUCT
  - running PUCT search and printing visit counts and selected action
-\"\"\"
+"""
 from typing import List, Tuple
 import math
 import random
@@ -18,7 +18,7 @@ from src.mcts.puct import PUCT, Node
 
 
 class ToyModel:
-    \"\"\"Simple 1D toy model where state is integer position.
+    """Simple 1D toy model where state is integer position.
 
     Goal is at position `goal`. Episode horizon is limited externally by search depth.
     """
@@ -29,9 +29,9 @@ class ToyModel:
         self.actions = [-1, 0, 1]
 
     def policy(self, state: int) -> List[float]:
-        \"\"\"Return prior probabilities over actions for a given state.
+        """Return prior probabilities over actions for a given state.
         Simple heuristic: prefer actions that move toward goal.
-        \"\"\"
+        """
         d = self.goal - state
         priors = []
         for a in self.actions:
@@ -41,11 +41,11 @@ class ToyModel:
         return [p / s for p in priors]
 
     def value(self, state: int) -> float:
-        \"\"\"Heuristic value: negative absolute distance to goal (higher is better).\"\"\"
+        """Heuristic value: negative absolute distance to goal (higher is better)."""
         return -abs(self.goal - state)
 
     def step(self, state: int, action: int) -> Tuple[int, float, bool]:
-        \"\"\"Deterministic transition.\"\"\"
+        """Deterministic transition."""
         next_state = state + action
         reward = 1.0 if next_state == self.goal else 0.0
         done = next_state == self.goal
@@ -65,26 +65,26 @@ def run_demo(num_simulations: int = 50, verbose: bool = True):
     priors = {a: child.prior for a, child in root.children.items()}
 
     if verbose:
-        print(f\"Root state: {root_state}\")
-        print(\"Action index -> prior, visits, value:\")
+        print(f"Root state: {root_state}")
+        print("Action index -> prior, visits, value:")
         for a in sorted(root.children.keys()):
             child = root.children[a]
-            print(f\"  {a} -> prior={child.prior:.3f}, visits={child.visits}, value={child.value():.3f}\")
+            print(f"  {a} -> prior={child.prior:.3f}, visits={child.visits}, value={child.value():.3f}")
 
     # choose action with highest visits
     best_action_idx = max(root.children.items(), key=lambda kv: kv[1].visits)[0]
     best_action = [-1, 0, 1][best_action_idx]
     if verbose:
-        print(f\"Selected action index {best_action_idx} => action {best_action}\")
+        print(f"Selected action index {best_action_idx} => action {best_action}")
 
     # Simple plot of visit counts
     try:
         labels = [str(a) for a in sorted(visits.keys())]
         counts = [visits[a] for a in sorted(visits.keys())]
         plt.bar(labels, counts)
-        plt.xlabel(\"Action index\")
-        plt.ylabel(\"Visit counts\")
-        plt.title(\"PUCT Visit Counts (root)\")
+        plt.xlabel("Action index")
+        plt.ylabel("Visit counts")
+        plt.title("PUCT Visit Counts (root)")
         plt.tight_layout()
         plt.show()
     except Exception:
@@ -94,25 +94,8 @@ def run_demo(num_simulations: int = 50, verbose: bool = True):
     return root, best_action_idx
 
 
-if __name__ == \"__main__\":
+if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument(\"--sims\", type=int, default=50)
+    parser.add_argument("--sims", type=int, default=50)
     args = parser.parse_args()
     run_demo(num_simulations=args.sims)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

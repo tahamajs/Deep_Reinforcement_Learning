@@ -1,8 +1,8 @@
+import os
 import sys
-sys.path.append(r'C:\Users\Matt\OneDrive\RL\UCBerkeley-deep-RL\hw4')
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 import torch
-import os
 import time
 from cs285.infrastructure.rl_trainer import RL_Trainer
 from cs285.agents.mb_agent import MBAgent

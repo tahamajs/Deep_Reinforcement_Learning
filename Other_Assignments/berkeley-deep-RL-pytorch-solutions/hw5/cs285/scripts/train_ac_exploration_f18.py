@@ -1,10 +1,10 @@
+import os
 import sys
 
-sys.path.append(r"C:\Users\Matt\OneDrive\RL\UCBerkeley-deep-RL\hw5")
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 import numpy as np
 import gymnasium as gym
-import os
 import torch
 import time
 from multiprocessing import Process

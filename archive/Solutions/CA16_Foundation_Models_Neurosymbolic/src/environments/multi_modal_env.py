@@ -145,7 +145,7 @@ class MultiModalEnvironment(Env):
             reward = -1
             done = False
         else:
-        self.agent_pos = new_pos
+            self.agent_pos = new_pos
 
             # Check for goals
             if new_pos in self.goals:

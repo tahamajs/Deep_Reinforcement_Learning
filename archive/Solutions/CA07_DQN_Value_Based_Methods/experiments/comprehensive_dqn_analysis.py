@@ -31,8 +31,8 @@ def comprehensive_dqn_analysis():
     print("=" * 40)
     
     # Set random seeds for reproducibility
-torch.manual_seed(42)
-np.random.seed(42)
+    torch.manual_seed(42)
+    np.random.seed(42)
 
     # Create results directory
     os.makedirs('visualizations', exist_ok=True)
@@ -280,7 +280,7 @@ def training_stability_analysis():
     plt.ylabel('Frequency')
     plt.grid(True, alpha=0.3)
 
-        plt.tight_layout()
+    plt.tight_layout()
     plt.savefig('visualizations/training_stability_analysis.png', dpi=300, bbox_inches='tight')
     plt.close()
 
@@ -414,7 +414,7 @@ def generate_comprehensive_report(variants_results, hyper_results, robustness_re
     plt.title('Recommendations')
     plt.axis('off')
 
-        plt.tight_layout()
+    plt.tight_layout()
     plt.savefig('visualizations/comprehensive_report.png', dpi=300, bbox_inches='tight')
     plt.close()
     

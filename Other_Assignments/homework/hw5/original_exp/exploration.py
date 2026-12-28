@@ -77,8 +77,9 @@ class DiscreteExploration(Exploration):
             args:
                 states: (bsize, ob_dim)
         """
-        count = raise NotImplementedError
-        bonus = raise NotImplementedError
+        raise NotImplementedError
+        count = None
+        bonus = None
         return bonus
 class ContinuousExploration(Exploration):
     def __init__(self, density_model, bonus_coeff, replay_size):

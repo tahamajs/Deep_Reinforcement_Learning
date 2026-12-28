@@ -52,13 +52,13 @@ class ElasticWeightConsolidation:
         sample_count = 0
         with torch.no_grad():
             for batch in dataloader:
-            if sample_count >= num_samples:
-                break
+                if sample_count >= num_samples:
+                    break
 
                 # Move batch to device
                 batch = {k: v.to(self.device) for k, v in batch.items()}
 
-            # Forward pass
+                # Forward pass
                 states = batch["states"]
                 actions = batch["actions"]
                 rewards = batch["rewards"]
@@ -68,16 +68,16 @@ class ElasticWeightConsolidation:
                 action_probs = F.softmax(action_logits, dim=-1)
                 log_probs = torch.log(action_probs.gather(1, actions.unsqueeze(1)))
 
-            # Compute gradients
-            self.model.zero_grad()
+                # Compute gradients
+                self.model.zero_grad()
                 log_probs.sum().backward()
 
-            # Accumulate Fisher information
-            for name, param in self.model.named_parameters():
-                if param.grad is not None:
+                # Accumulate Fisher information
+                for name, param in self.model.named_parameters():
+                    if param.grad is not None:
                         fisher_info[name] += param.grad.data ** 2
 
-            sample_count += len(states)
+                sample_count += len(states)
 
         # Average Fisher information
         for name in fisher_info:
@@ -332,14 +332,14 @@ class EWCWrapper:
         if use_ewc and task_id > 0:
             ewc_penalty = self.ewc.compute_total_ewc_penalty()
 
-                # Total loss
+        # Total loss
         total_loss = main_loss + self.ewc.lambda_ewc * ewc_penalty
 
-                # Backward pass
-                optimizer.zero_grad()
-                total_loss.backward()
+        # Backward pass
+        optimizer.zero_grad()
+        total_loss.backward()
         torch.nn.utils.clip_grad_norm_(self.model.parameters(), max_norm=1.0)
-                optimizer.step()
+        optimizer.step()
 
         return {
             "main_loss": main_loss.item(),

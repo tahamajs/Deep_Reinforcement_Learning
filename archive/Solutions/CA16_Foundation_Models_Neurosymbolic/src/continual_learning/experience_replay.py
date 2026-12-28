@@ -131,7 +131,7 @@ class ExperienceReplay:
         if len(task_indices) == 0:
             return {}
         
-            if len(task_indices) < batch_size:
+        if len(task_indices) < batch_size:
             indices = task_indices
         else:
             indices = task_indices[torch.randint(0, len(task_indices), (batch_size,))]
@@ -318,7 +318,7 @@ class TaskBalancedReplay:
                 "task_id": task_id,
             }
             
-        self.task_buffers[task_id].append(experience)
+            self.task_buffers[task_id].append(experience)
             self.task_counts[task_id] += 1
             self.total_experiences += 1
 
@@ -358,7 +358,7 @@ class TaskBalancedReplay:
                 task_experiences = list(self.task_buffers[i])
                 if len(task_experiences) >= num_samples:
                     sampled = random.sample(task_experiences, num_samples)
-        else:
+                else:
                     sampled = task_experiences
                 
                 experiences.extend(sampled)

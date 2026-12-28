@@ -18,7 +18,8 @@ import pandas as pd
 from scipy import stats
 from scipy.signal import find_peaks, welch
 from scipy.optimize import curve_fit
-from sklearn.decomposition import PCA, t-SNE
+from sklearn.decomposition import PCA
+from sklearn.manifold import TSNE
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 import warnings

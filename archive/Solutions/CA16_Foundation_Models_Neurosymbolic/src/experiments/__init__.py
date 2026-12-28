@@ -160,9 +160,9 @@ def foundation_model_experiment():
         action_dim=2,
         hidden_dim=64,
         num_layers=3,
-            num_heads=4,
+        num_heads=4,
         max_length=100,
-        )
+    )
 
     # Test forward pass
     batch_size = 8
@@ -182,7 +182,7 @@ def foundation_model_experiment():
     action = dt.get_action(states[0], actions[0], returns_to_go[0], timesteps[0])
     print(f"Predicted action: {action}")
 
-        return {
+    return {
         "model_parameters": sum(p.numel() for p in dt.parameters()),
         "output_shapes": {"action_logits": list(action_logits.shape), "values": list(values.shape)},
         "predicted_action": action.item() if isinstance(action, torch.Tensor) else action,
